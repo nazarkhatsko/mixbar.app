@@ -88,12 +88,4 @@ extension Appearance {
         case .dark: L10n.Settings.appearanceDark
         }
     }
-
-    public var symbol: String {
-        switch self {
-        case .system: "circle.lefthalf.filled"
-        case .light: "sun.max"
-        case .dark: "moon"
-        }
-    }
 }

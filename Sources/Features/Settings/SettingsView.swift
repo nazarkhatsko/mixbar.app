@@ -18,7 +18,7 @@ public struct SettingsView: View {
         Form {
             Section {
                 Picker(L10n.Settings.appearance, selection: $preferences.appearance) {
-                    ForEach(Appearance.allCases) { Label($0.title, systemImage: $0.symbol).tag($0) }
+                    ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
 
