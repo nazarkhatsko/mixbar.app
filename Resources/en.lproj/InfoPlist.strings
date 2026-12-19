@@ -1,0 +1,2 @@
+/* Texts from Info.plist that macOS shows (the audio recording prompt). */
+"NSAudioCaptureUsageDescription" = "MixBar routes each app's sound through its own volume slider.";

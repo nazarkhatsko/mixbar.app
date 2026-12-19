@@ -1,0 +1,26 @@
+/* English — the defaults from Sources/UI/Strings.swift.
+   Copy this file to <language>.lproj/Localizable.strings to start a new translation. */
+
+/* menu */
+"menu.about" = "About MixBar";
+"menu.hide" = "Hide MixBar";
+"menu.quit" = "Quit MixBar";
+"menu.tooltip" = "MixBar — volume mixer";
+
+/* mixer */
+"mixer.noOutput" = "No output device";
+"mixer.empty.title" = "Nothing is playing";
+"mixer.empty.body" = "Play something in any app and it shows up here.";
+"mixer.mute" = "Mute";
+"mixer.unmute" = "Unmute";
+"mixer.boosted" = "Boosted above 100%";
+"mixer.playing" = "Playing: %lld";
+"mixer.output.help" = "Output device for this app";
+"mixer.output.followSystem" = "System Output (%@)";
+"mixer.output.disconnected" = "%@ — not connected";
+"mixer.systemSounds" = "System Sounds";
+"mixer.paused" = "paused";
+"mixer.takeoverFailed" = "Couldn't control the sound of %@.";
+"mixer.permissionHint" = "Allow MixBar in System Settings → Privacy & Security → Screen & System Audio Recording.";
+"mixer.openPrivacySettings" = "Open Settings…";
+"mixer.quit" = "Quit";

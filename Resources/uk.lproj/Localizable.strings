@@ -1,0 +1,25 @@
+/* Українська. Ключі — у Sources/UI/Strings.swift, англійський шаблон — en.lproj/Localizable.strings. */
+
+/* menu */
+"menu.about" = "Про MixBar";
+"menu.hide" = "Сховати MixBar";
+"menu.quit" = "Вийти з MixBar";
+"menu.tooltip" = "MixBar — мікшер гучності";
+
+/* mixer */
+"mixer.noOutput" = "Немає пристрою виводу";
+"mixer.empty.title" = "Нічого не грає";
+"mixer.empty.body" = "Увімкніть звук у будь-якому застосунку, і він з'явиться тут.";
+"mixer.mute" = "Вимкнути звук";
+"mixer.unmute" = "Увімкнути звук";
+"mixer.boosted" = "Підсилено понад 100%";
+"mixer.playing" = "Грає: %lld";
+"mixer.output.help" = "Пристрій виводу для цього застосунку";
+"mixer.output.followSystem" = "Системний вивід (%@)";
+"mixer.output.disconnected" = "%@ — не підключено";
+"mixer.systemSounds" = "Системні звуки";
+"mixer.paused" = "на паузі";
+"mixer.takeoverFailed" = "Не вдалося керувати звуком %@.";
+"mixer.permissionHint" = "Дозвольте MixBar у Системних параметрах → Приватність і безпека → Запис екрана і системного аудіо.";
+"mixer.openPrivacySettings" = "Відкрити параметри…";
+"mixer.quit" = "Вийти";
