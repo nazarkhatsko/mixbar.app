@@ -14,6 +14,8 @@ jobs:
 
       - name: Unit tests
         run: swift test
+      - name: Check translations
+        run: ./scripts/strings.sh
 
       - name: Build packages
         run: VERSION="0.0.0-ci.${{ github.run_number }}" ./scripts/package.sh

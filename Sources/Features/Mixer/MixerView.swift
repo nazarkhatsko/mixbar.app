@@ -2,7 +2,7 @@ import SwiftUI
 import Core
 import UI
 
-/// The popover under the menu-bar icon: the output device and a slider for every app playing sound.
+/// The popover under the menu-bar icon: a slider and an output device for every app playing sound.
 public struct MixerView: View {
     public static let width: CGFloat = 340
 
@@ -97,6 +97,8 @@ public struct MixerView: View {
         HStack {
             Button(L10n.Menu.about) { actions.showAbout() }
             Spacer()
+            Button(L10n.Menu.settings) { actions.openSettings() }
+                .keyboardShortcut(",")
             Button(L10n.Mixer.quit) { actions.quit() }
                 .keyboardShortcut("q")
         }

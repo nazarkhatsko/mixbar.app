@@ -1,4 +1,5 @@
 import SwiftUI
+import Core
 
 public enum Palette {
     public static let teal  = Color(red: 0.10, green: 0.68, blue: 0.78)
@@ -74,5 +75,25 @@ public struct IconTile: View {
                     .font(.system(size: size * 0.5, weight: .semibold))
                     .foregroundStyle(.white))
             .frame(width: size, height: size)
+    }
+}
+
+// MARK: - Model presentation
+
+extension Appearance {
+    public var title: String {
+        switch self {
+        case .system: L10n.Settings.appearanceSystem
+        case .light: L10n.Settings.appearanceLight
+        case .dark: L10n.Settings.appearanceDark
+        }
+    }
+
+    public var symbol: String {
+        switch self {
+        case .system: "circle.lefthalf.filled"
+        case .light: "sun.max"
+        case .dark: "moon"
+        }
     }
 }

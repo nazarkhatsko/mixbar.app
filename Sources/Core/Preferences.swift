@@ -40,12 +40,19 @@ public struct OutputChoice: Codable, Equatable, Sendable {
     }
 }
 
+/// The app's color theme.
+public enum Appearance: String, CaseIterable, Identifiable, Sendable {
+    case system, light, dark
+    public var id: String { rawValue }
+}
+
 /// User preferences, stored in UserDefaults. Every key the app writes lives here.
 @MainActor
 @Observable
 public final class Preferences {
     private enum Key {
         static let apps = "apps"
+        static let appearance = "appearance"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -53,10 +60,14 @@ public final class Preferences {
     /// Per-app settings by app key (see `AppIdentity`). Apps at their defaults aren't stored.
     public private(set) var apps: [String: AppSettings]
 
+    /// Light, dark or following the Mac.
+    public var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) } }
+
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         apps = defaults.data(forKey: Key.apps)
             .flatMap { try? JSONDecoder().decode([String: AppSettings].self, from: $0) } ?? [:]
+        appearance = defaults.string(forKey: Key.appearance).flatMap(Appearance.init(rawValue:)) ?? .system
     }
 
     public func settings(for app: String) -> AppSettings {

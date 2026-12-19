@@ -5,6 +5,7 @@ import UI
 @MainActor
 @objc protocol AppCommands {
     func showAbout()
+    func openSettings()
     func openPrivacySettings()
 }
 
@@ -13,23 +14,25 @@ import UI
 enum StatusMenu {
     static func make(commands: AppCommands) -> NSMenu {
         let menu = NSMenu()
-        let about = NSMenuItem(title: L10n.Menu.about, action: #selector(AppCommands.showAbout), keyEquivalent: "")
-        about.target = commands
-        menu.addItem(about)
+        menu.addItem(command(L10n.Menu.about, #selector(AppCommands.showAbout), key: "", target: commands))
+        menu.addItem(command(L10n.Menu.settings, #selector(AppCommands.openSettings), key: ",", target: commands))
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: L10n.Menu.quit, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu
     }
 }
 
-/// The main menu. Gives ⌘Q and ⌘H while the popover has focus.
+/// The main menu. Gives ⌘, ⌘W ⌘H ⌘Q while the popover or the Settings window has focus.
 @MainActor
 enum MainMenu {
-    static func make() -> NSMenu {
+    static func make(commands: AppCommands) -> NSMenu {
         let main = NSMenu()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: L10n.Menu.about, action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(command(L10n.Menu.about, #selector(AppCommands.showAbout), key: "", target: commands))
         appMenu.addItem(.separator())
+        appMenu.addItem(command(L10n.Menu.settings, #selector(AppCommands.openSettings), key: ",", target: commands))
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: L10n.Menu.closeWindow, action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         appMenu.addItem(withTitle: L10n.Menu.hide, action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         appMenu.addItem(withTitle: L10n.Menu.quit, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let item = NSMenuItem()
@@ -37,4 +40,11 @@ enum MainMenu {
         main.addItem(item)
         return main
     }
+}
+
+@MainActor
+private func command(_ title: String, _ action: Selector, key: String, target: AppCommands) -> NSMenuItem {
+    let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+    item.target = target
+    return item
 }

@@ -6,6 +6,8 @@
 "menu.hide" = "Hide MixBar";
 "menu.quit" = "Quit MixBar";
 "menu.tooltip" = "MixBar — volume mixer";
+"menu.settings" = "Settings…";
+"menu.closeWindow" = "Close Window";
 
 /* mixer */
 "mixer.noOutput" = "No output device";
@@ -24,3 +26,16 @@
 "mixer.permissionHint" = "Allow MixBar in System Settings → Privacy & Security → Screen & System Audio Recording.";
 "mixer.openPrivacySettings" = "Open Settings…";
 "mixer.quit" = "Quit";
+
+/* settings */
+"settings.title" = "Settings";
+"settings.section.interface" = "Interface";
+"settings.appearance" = "Appearance";
+"settings.appearance.system" = "Auto";
+"settings.appearance.light" = "Light";
+"settings.appearance.dark" = "Dark";
+"settings.appLanguage" = "App language";
+"settings.appLanguage.system" = "Automatic (%@)";
+"settings.footer" = "Auto follows your Mac's appearance. By default MixBar uses your Mac's language.";
+"settings.restartNeeded" = "Restart MixBar to switch the language.";
+"settings.restart" = "Restart Now";

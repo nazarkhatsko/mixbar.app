@@ -41,6 +41,9 @@ Every string lives under a stable key in [`Strings.swift`](../../Sources/UI/Stri
 1. Copy `Resources/en.lproj` to `Resources/es.lproj`.
 2. Translate the values in `Localizable.strings` and `InfoPlist.strings`. Keep `%@` as it is.
 3. Add `es` to `CFBundleLocalizations` in [`Resources/Info.plist`](../../Resources/Info.plist).
+4. Run `make strings`: it lists missing keys and `%@` that don't match English.
+
+The new language shows up in *Settings → App language* by itself.
 
 ## Architecture
 
@@ -50,17 +53,18 @@ MixBar is a Swift package split into layers. Each module depends only on the lay
 Core ─────────────┐
   ├── Platform    │
   └── UI          │
-        └── Features/Mixer
+        └── Features/Mixer, Features/Settings
               └── MixBar (the app)
 ```
 
 | Module | What's inside |
 |---|---|
-| `Core` | Volume math, per-app settings (`Preferences`), grouping helper processes under their app. Foundation only, unit-tested |
-| `Platform` | Core Audio: audio processes, the output device, `ProcessTap` (tap → aggregate device → gain → output), app names and icons |
+| `Core` | Volume math, per-app settings and the theme (`Preferences`), language names, grouping helper processes under their app. Foundation only, unit-tested |
+| `Platform` | Core Audio: audio processes, the output device, `ProcessTap` (tap → aggregate device → gain → output), app names and icons, the interface language override (`InterfaceLanguage`) |
 | `UI` | Strings (`L10n`), palette, level meter, buttons, environment values |
 | `Features/Mixer` | `MixerModel` (which apps play, taking them over) and the mixer screen |
-| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon and menus |
+| `Features/Settings` | The Settings window: theme and app language |
+| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus and the Settings window |
 
 ### The audio path
 

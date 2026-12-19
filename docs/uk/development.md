@@ -41,6 +41,9 @@ git push origin v0.1.0
 1. Скопіюйте `Resources/en.lproj` у `Resources/es.lproj`.
 2. Перекладіть значення в `Localizable.strings` і `InfoPlist.strings`. `%@` лишіть як є.
 3. Додайте `es` у `CFBundleLocalizations` у [`Resources/Info.plist`](../../Resources/Info.plist).
+4. Запустіть `make strings`: він покаже пропущені ключі й `%@`, що не збігаються з англійською.
+
+Нова мова сама з'явиться в *Налаштування → Мова застосунку*.
 
 ## Архітектура
 
@@ -50,17 +53,18 @@ MixBar — це Swift-пакет, поділений на шари. Кожен �
 Core ─────────────┐
   ├── Platform    │
   └── UI          │
-        └── Features/Mixer
+        └── Features/Mixer, Features/Settings
               └── MixBar (застосунок)
 ```
 
 | Модуль | Що всередині |
 |---|---|
-| `Core` | Розрахунок гучності, налаштування застосунків (`Preferences`), групування допоміжних процесів під їхнім застосунком. Лише Foundation, покрито тестами |
-| `Platform` | Core Audio: аудіопроцеси, пристрій виводу, `ProcessTap` (tap → aggregate device → гучність → вивід), назви та іконки застосунків |
+| `Core` | Розрахунок гучності, налаштування застосунків і тема (`Preferences`), назви мов, групування допоміжних процесів під їхнім застосунком. Лише Foundation, покрито тестами |
+| `Platform` | Core Audio: аудіопроцеси, пристрій виводу, `ProcessTap` (tap → aggregate device → гучність → вивід), назви та іконки застосунків, вибір мови інтерфейсу (`InterfaceLanguage`) |
 | `UI` | Рядки (`L10n`), палітра, індикатор рівня, кнопки, значення середовища |
 | `Features/Mixer` | `MixerModel` (які застосунки грають, перехоплення їхнього звуку) і екран мікшера |
-| `MixBar` | `main.swift`, `AppDelegate`, композиційний корінь (`AppEnvironment`), іконка в рядку меню і меню |
+| `Features/Settings` | Вікно налаштувань: тема й мова застосунку |
+| `MixBar` | `main.swift`, `AppDelegate`, композиційний корінь (`AppEnvironment`), іконка в рядку меню, меню і вікно налаштувань |
 
 ### Шлях звуку
 

@@ -1,20 +1,26 @@
 import AppKit
 import SwiftUI
 import MixerFeature
+import Platform
+import SettingsFeature
 import UI
 
-/// Wires the app together: the menu-bar icon, the menus and the mixer.
+/// Wires the app together: the menu-bar icon, the menus, the mixer and the Settings window.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
     private let app: AppEnvironment
     private var statusItem: StatusItemController?
+    private lazy var settings = StandardWindowController(title: L10n.Settings.title) { [unowned self] in
+        AnyView(SettingsView().environment(app, actions: actions))
+    }
 
     init(app: AppEnvironment) {
         self.app = app
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        NSApp.mainMenu = MainMenu.make()
+        followAppearance()
+        NSApp.mainMenu = MainMenu.make(commands: self)
         statusItem = StatusItemController(
             content: AnyView(MixerView(model: app.mixer).environment(app, actions: actions)),
             menu: StatusMenu.make(commands: self))
@@ -30,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
     var actions: AppActions {
         AppActions(
             showAbout: { [weak self] in self?.showAbout() },
+            openSettings: { [weak self] in self?.openSettings() },
             openPrivacySettings: { [weak self] in self?.openPrivacySettings() },
             quit: { NSApp.terminate(nil) })
     }
@@ -42,10 +49,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
         NSApp.orderFrontStandardAboutPanel(nil)
     }
 
+    @objc func openSettings() {
+        statusItem?.closePopover()
+        settings.show()
+    }
+
     @objc func openPrivacySettings() {
         statusItem?.closePopover()
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
             NSWorkspace.shared.open(url)
+        }
+    }
+
+    // MARK: Appearance
+
+    /// Applies the theme from Settings now and whenever it changes (the popover and every window follow `NSApp`).
+    private func followAppearance() {
+        withObservationTracking {
+            NSApp.appearance = app.preferences.appearance.nsAppearance
+        } onChange: {
+            Task { @MainActor [weak self] in self?.followAppearance() }
         }
     }
 }

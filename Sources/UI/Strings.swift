@@ -11,6 +11,27 @@ public enum L10n {
         public static var hide: String { String(localized: "menu.hide", defaultValue: "Hide MixBar") }
         public static var quit: String { String(localized: "menu.quit", defaultValue: "Quit MixBar") }
         public static var tooltip: String { String(localized: "menu.tooltip", defaultValue: "MixBar — volume mixer") }
+        public static var settings: String { String(localized: "menu.settings", defaultValue: "Settings…") }
+        public static var closeWindow: String { String(localized: "menu.closeWindow", defaultValue: "Close Window") }
+    }
+
+    public enum Settings {
+        public static var title: String { String(localized: "settings.title", defaultValue: "Settings") }
+        public static var sectionInterface: String { String(localized: "settings.section.interface", defaultValue: "Interface") }
+        public static var appearance: String { String(localized: "settings.appearance", defaultValue: "Appearance") }
+        public static var appearanceSystem: String { String(localized: "settings.appearance.system", defaultValue: "Auto") }
+        public static var appearanceLight: String { String(localized: "settings.appearance.light", defaultValue: "Light") }
+        public static var appearanceDark: String { String(localized: "settings.appearance.dark", defaultValue: "Dark") }
+        public static var appLanguage: String { String(localized: "settings.appLanguage", defaultValue: "App language") }
+        public static func appLanguageSystem(_ current: String) -> String {
+            String(localized: "settings.appLanguage.system", defaultValue: "Automatic (\(current))")
+        }
+        public static var footer: String {
+            String(localized: "settings.footer",
+                   defaultValue: "Auto follows your Mac's appearance. By default MixBar uses your Mac's language.")
+        }
+        public static var restartNeeded: String { String(localized: "settings.restartNeeded", defaultValue: "Restart MixBar to switch the language.") }
+        public static var restart: String { String(localized: "settings.restart", defaultValue: "Restart Now") }
     }
 
     public enum Mixer {

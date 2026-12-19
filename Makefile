@@ -1,4 +1,4 @@
-.PHONY: build debug test run install uninstall dist package clean
+.PHONY: build debug test strings run install uninstall dist package clean
 
 build:          ## Build build/MixBar.app (release)
 	./scripts/build.sh
@@ -6,8 +6,12 @@ build:          ## Build build/MixBar.app (release)
 debug:          ## Debug build
 	CONFIG=debug ./scripts/build.sh
 
-test:           ## Run the unit tests
+test:           ## Run the unit tests and check the translations
 	swift test
+	./scripts/strings.sh
+
+strings:        ## Check that every string is translated
+	./scripts/strings.sh
 
 run: build      ## Build and run from the build/ folder
 	-pkill -x MixBar; sleep 0.3

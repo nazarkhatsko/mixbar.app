@@ -11,7 +11,14 @@ Click the sliders icon in the menu bar. You see every app that is playing sound,
 - **Device** (the chip under the app's name): where this app plays. Click it to pick a device of its own, for example Spotify on a Bluetooth speaker and Safari on the MacBook speakers. Grey means *System Output*: the app follows whatever macOS plays through. Blue means a device picked for this app. If the device disconnects, the app moves to the system output and goes back once the device returns.
 - **Speaker button:** mute or unmute the app. The slider keeps its position.
 
-Right-click the icon for *About* and *Quit*.
+Right-click the icon for *About*, *Settings* and *Quit*.
+
+## Settings
+
+Open *Settings…* from the mixer's footer or the right-click menu (⌘,):
+
+- **Appearance:** *Auto* follows your Mac, or pick *Light* or *Dark* for MixBar alone.
+- **App language:** English or Ukrainian. *Automatic* uses your Mac's language. A new language takes effect after *Restart Now*.
 
 ## How it works
 

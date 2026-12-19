@@ -195,3 +195,30 @@ private func scratchDefaults() -> UserDefaults {
         #expect(defaults.data(forKey: "apps") == current)
     }
 }
+
+// MARK: - Appearance & languages
+
+@Suite @MainActor struct AppearanceTests {
+    @Test func followsTheMacUntilChosen() {
+        #expect(Preferences(defaults: scratchDefaults()).appearance == .system)
+    }
+
+    @Test func remembersTheTheme() {
+        let defaults = scratchDefaults()
+        Preferences(defaults: defaults).appearance = .dark
+        #expect(Preferences(defaults: defaults).appearance == .dark)
+    }
+
+    @Test func ignoresAnUnknownStoredTheme() {
+        let defaults = scratchDefaults()
+        defaults.set("sepia", forKey: "appearance")
+        #expect(Preferences(defaults: defaults).appearance == .system)
+    }
+}
+
+@Suite struct LanguagesTests {
+    @Test func namesLanguagesInThemselves() {
+        #expect(Languages.nativeName("uk") == "Українська")
+        #expect(Languages.nativeName("en") == "English")
+    }
+}
