@@ -27,50 +27,84 @@ func render(_ px: Int) -> Data {
 
     // Drop shadow under the icon
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.012), blur: s * 0.035, color: color(0.02, 0.15, 0.3, 0.45).cgColor)
-    color(0.10, 0.60, 0.80).setFill()
+    ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.012), blur: s * 0.035, color: color(0.25, 0.15, 0.45, 0.45).cgColor)
+    color(0.80, 0.78, 0.95).setFill()
     shape.fill()
     ctx.restoreGState()
 
-    // Main gradient: teal → blue (top-left to bottom-right)
-    let gradient = NSGradient(colors: [color(0.12, 0.76, 0.82), color(0.14, 0.58, 0.92), color(0.22, 0.42, 0.98)])!
-    gradient.draw(in: shape, angle: -45)
-
-    // Glossy highlight at the top
+    // Pearl body: lilac → ice blue → pink, with a holographic sweep
+    NSGradient(colors: [color(0.93, 0.90, 1.00), color(0.80, 0.90, 0.99), color(0.99, 0.84, 0.95)])!
+        .draw(in: shape, angle: -60)
     ctx.saveGState()
     shape.addClip()
-    let gloss = NSBezierPath(ovalIn: NSRect(x: body.minX - body.width * 0.25, y: body.midY,
-                                            width: body.width * 1.5, height: body.height * 0.95))
-    NSGradient(colors: [color(1, 1, 1, 0.22), color(1, 1, 1, 0)])!.draw(in: gloss, angle: -90)
+    let sweep = NSBezierPath(ovalIn: NSRect(x: body.minX - body.width * 0.3, y: body.minY + body.height * 0.15,
+                                            width: body.width * 1.6, height: body.height * 0.5))
+    NSGradient(colors: [color(0.45, 0.90, 1.00, 0), color(0.45, 0.90, 1.00, 0.35),
+                        color(0.75, 0.55, 1.00, 0.35), color(1.00, 0.45, 0.85, 0)])!.draw(in: sweep, angle: 20)
+
+    // Glossy highlight on the top half
+    let gloss = NSBezierPath(roundedRect: NSRect(x: body.minX + body.width * 0.06, y: body.midY + body.height * 0.06,
+                                                 width: body.width * 0.88, height: body.height * 0.40),
+                             xRadius: radius * 0.8, yRadius: radius * 0.8)
+    NSGradient(colors: [color(1, 1, 1, 0.75), color(1, 1, 1, 0.05)])!.draw(in: gloss, angle: -90)
     ctx.restoreGState()
 
-    // Thin light border
-    color(1, 1, 1, 0.28).setStroke()
-    let border = NSBezierPath(roundedRect: body.insetBy(dx: s * 0.003, dy: s * 0.003), xRadius: radius, yRadius: radius)
-    border.lineWidth = max(1, s * 0.006)
-    border.stroke()
+    // Chrome bevel
+    let bevel = NSBezierPath(roundedRect: body.insetBy(dx: s * 0.006, dy: s * 0.006), xRadius: radius, yRadius: radius)
+    bevel.lineWidth = max(1, s * 0.012)
+    color(1, 1, 1, 0.9).setStroke()
+    bevel.stroke()
+    color(0.45, 0.42, 0.65, 0.35).setStroke()
+    let outer = NSBezierPath(roundedRect: body, xRadius: radius, yRadius: radius)
+    outer.lineWidth = max(1, s * 0.004)
+    outer.stroke()
 
-    // Three mixer faders: white tracks with knobs at different heights.
+    // Three mixer faders: grooves with glossy gel knobs (cyan, lilac, pink)
     let trackHeight = s * 0.46
-    let trackWidth = s * 0.035
-    let knobWidth = s * 0.13
-    let knobHeight = s * 0.075
-    let bottom = (s - trackHeight) / 2
-    let knobPositions: [CGFloat] = [0.70, 0.35, 0.55]
-    for (index, position) in knobPositions.enumerated() {
+    let trackWidth = s * 0.045
+    let knobWidth = s * 0.15
+    let knobHeight = s * 0.085
+    let bottom = (s - trackHeight) / 2 - s * 0.02
+    let knobs: [(CGFloat, NSColor)] = [(0.70, color(0.07, 0.74, 0.94)), (0.35, color(0.58, 0.46, 1.00)), (0.55, color(1.00, 0.33, 0.75))]
+    for (index, (position, gel)) in knobs.enumerated() {
         let x = s * (0.32 + CGFloat(index) * 0.18)
         let track = NSRect(x: x - trackWidth / 2, y: bottom, width: trackWidth, height: trackHeight)
-        color(1, 1, 1, 0.45).setFill()
-        NSBezierPath(roundedRect: track, xRadius: trackWidth / 2, yRadius: trackWidth / 2).fill()
+        let groove = NSBezierPath(roundedRect: track, xRadius: trackWidth / 2, yRadius: trackWidth / 2)
+        color(0.30, 0.28, 0.50, 0.28).setFill()
+        groove.fill()
+        color(1, 1, 1, 0.8).setStroke()
+        groove.lineWidth = max(0.5, s * 0.003)
+        groove.stroke()
 
         let knobY = bottom + trackHeight * position - knobHeight / 2
-        let knob = NSRect(x: x - knobWidth / 2, y: knobY, width: knobWidth, height: knobHeight)
+        let knobRect = NSRect(x: x - knobWidth / 2, y: knobY, width: knobWidth, height: knobHeight)
+        let knob = NSBezierPath(roundedRect: knobRect, xRadius: knobHeight / 2, yRadius: knobHeight / 2)
         ctx.saveGState()
-        ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.008), blur: s * 0.02, color: color(0.02, 0.1, 0.35, 0.4).cgColor)
-        NSColor.white.setFill()
-        NSBezierPath(roundedRect: knob, xRadius: knobHeight * 0.3, yRadius: knobHeight * 0.3).fill()
+        ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.008), blur: s * 0.025, color: gel.withAlphaComponent(0.6).cgColor)
+        gel.setFill()
+        knob.fill()
         ctx.restoreGState()
+        NSGradient(colors: [gel.blended(withFraction: 0.35, of: .white)!, gel])!.draw(in: knob, angle: -90)
+        let shine = NSBezierPath(roundedRect: NSRect(x: knobRect.minX + knobWidth * 0.15, y: knobRect.midY,
+                                                     width: knobWidth * 0.7, height: knobHeight * 0.38),
+                                 xRadius: knobHeight * 0.2, yRadius: knobHeight * 0.2)
+        NSGradient(colors: [color(1, 1, 1, 0.9), color(1, 1, 1, 0.1)])!.draw(in: shine, angle: -90)
     }
+
+    // Sparkle in the top-right corner
+    let c = CGPoint(x: body.maxX - body.width * 0.17, y: body.maxY - body.height * 0.17)
+    let r = s * 0.065, w = r * 0.22
+    let star = NSBezierPath()
+    star.move(to: CGPoint(x: c.x, y: c.y + r))
+    star.curve(to: CGPoint(x: c.x + r, y: c.y), controlPoint1: CGPoint(x: c.x + w, y: c.y + w), controlPoint2: CGPoint(x: c.x + w, y: c.y + w))
+    star.curve(to: CGPoint(x: c.x, y: c.y - r), controlPoint1: CGPoint(x: c.x + w, y: c.y - w), controlPoint2: CGPoint(x: c.x + w, y: c.y - w))
+    star.curve(to: CGPoint(x: c.x - r, y: c.y), controlPoint1: CGPoint(x: c.x - w, y: c.y - w), controlPoint2: CGPoint(x: c.x - w, y: c.y - w))
+    star.curve(to: CGPoint(x: c.x, y: c.y + r), controlPoint1: CGPoint(x: c.x - w, y: c.y + w), controlPoint2: CGPoint(x: c.x - w, y: c.y + w))
+    ctx.saveGState()
+    ctx.setShadow(offset: .zero, blur: s * 0.02, color: color(1, 0.4, 0.85, 0.8).cgColor)
+    NSColor.white.setFill()
+    star.fill()
+    ctx.restoreGState()
 
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!

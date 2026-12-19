@@ -61,7 +61,7 @@ Core ─────────────┐
 |---|---|
 | `Core` | Volume math, per-app settings and the theme (`Preferences`), language names, grouping helper processes under their app. Foundation only, unit-tested |
 | `Platform` | Core Audio: audio processes, the output device, `ProcessTap` (tap → aggregate device → gain → output), app names and icons, the interface language override (`InterfaceLanguage`) |
-| `UI` | Strings (`L10n`), palette, level meter, buttons, environment values |
+| `UI` | Strings (`L10n`), the Retro design system (Frost and Midnight variants, LCD read-outs, LED meter, gel buttons, fader), environment values |
 | `Features/Mixer` | `MixerModel` (which apps play, taking them over) and the mixer screen |
 | `Features/Settings` | The Settings window: theme and app language |
 | `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus and the Settings window |
