@@ -15,15 +15,15 @@ public struct MixerView: View {
     public var body: some View {
         MixerScreen(model: model)
             .frame(width: Self.width)
-            .retroChassis()
-            .retroThemed()
+            .neonBackground()
+            .neonThemed()
     }
 }
 
 private struct MixerScreen: View {
     let model: MixerModel
     @Environment(\.appActions) private var actions
-    @Environment(\.retro) private var retro
+    @Environment(\.neon) private var neon
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -50,15 +50,15 @@ private struct MixerScreen: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            ChromeWordmark()
+            NeonWordmark()
             Spacer()
             let playing = model.channels.filter(\.isPlaying).count
             HStack(spacing: 5) {
                 Circle()
-                    .fill(playing > 0 ? retro.pink : retro.groove)
+                    .fill(playing > 0 ? neon.pink : neon.well)
                     .frame(width: 5, height: 5)
-                    .shadow(color: playing > 0 ? retro.pink : .clear, radius: 3)
-                LCDText(playing > 0 ? L10n.Mixer.playing(playing) : "— — —", size: 10)
+                    .shadow(color: playing > 0 ? neon.pink : .clear, radius: 3)
+                NeonReadout(playing > 0 ? L10n.Mixer.playing(playing) : "— — —", size: 10)
             }
         }
         .padding(.horizontal, 2)
@@ -68,34 +68,34 @@ private struct MixerScreen: View {
         VStack(spacing: 8) {
             Image(systemName: "music.note")
                 .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(retro.iridescent)
+                .foregroundStyle(neon.sunsetGradient)
             Text(L10n.Mixer.emptyTitle)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
-                .foregroundStyle(retro.ink)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(neon.ink)
             Text(L10n.Mixer.emptyBody)
                 .font(.system(size: 11))
-                .foregroundStyle(retro.inkSoft)
+                .foregroundStyle(neon.inkSoft)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
-        .retroPanel()
+        .neonPanel()
     }
 
     private func failure(_ app: String) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Label(L10n.Mixer.takeoverFailed(app), systemImage: "exclamationmark.triangle.fill")
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .foregroundStyle(retro.amber)
+                .font(.system(size: 11, weight: .bold))
+                .foregroundStyle(neon.orange)
             Text(L10n.Mixer.permissionHint)
                 .font(.system(size: 11))
-                .foregroundStyle(retro.inkSoft)
+                .foregroundStyle(neon.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
             Button(L10n.Mixer.openPrivacySettings) { actions.openPrivacySettings() }
                 .buttonStyle(PillButtonStyle(prominent: true))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .retroPanel()
+        .neonPanel()
     }
 
     private var footer: some View {

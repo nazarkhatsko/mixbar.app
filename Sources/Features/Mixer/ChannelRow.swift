@@ -2,11 +2,11 @@ import SwiftUI
 import Core
 import UI
 
-/// One module of the mixer: the app's icon, name, output device, volume fader, LED meter and mute button.
+/// One panel of the mixer: the app's icon, name, output device, volume fader, level meter and mute button.
 struct ChannelRow: View {
     let channel: Channel
     let model: MixerModel
-    @Environment(\.retro) private var retro
+    @Environment(\.neon) private var neon
 
     var body: some View {
         let settings = model.settings(of: channel)
@@ -17,24 +17,25 @@ struct ChannelRow: View {
             VStack(alignment: .leading, spacing: 5) {
                 HStack(spacing: 6) {
                     Text(channel.name)
-                        .font(.system(size: 13, weight: .bold, design: .rounded))
-                        .foregroundStyle(retro.ink)
+                        .font(.system(size: 13, weight: .heavy))
+                        .italic()
+                        .foregroundStyle(neon.ink)
                         .lineLimit(1)
                     if !channel.isPlaying {
                         Text(L10n.Mixer.paused)
-                            .retroLabel(size: 8)
+                            .neonLabel(size: 8)
                             .padding(.horizontal, 5)
                             .padding(.vertical, 1)
-                            .overlay(Capsule().strokeBorder(retro.inkSoft.opacity(0.5), lineWidth: 1))
+                            .overlay(Capsule().strokeBorder(neon.inkSoft.opacity(0.5), lineWidth: 1))
                     }
                     Spacer(minLength: 4)
-                    LCDText("\(Volume.percent(settings.volume))%", warning: boosted)
+                    NeonReadout("\(Volume.percent(settings.volume))%", warning: boosted)
                         .help(boosted ? L10n.Mixer.boosted : "")
                 }
 
                 OutputMenu(channel: channel, model: model)
 
-                RetroSlider(
+                NeonSlider(
                     value: Binding(
                         get: { Double(settings.volume) },
                         set: { model.setVolume(Float($0), for: channel) }),
@@ -43,7 +44,7 @@ struct ChannelRow: View {
                     dimmed: settings.muted)
                     .accessibilityLabel(channel.name)
 
-                LEDMeter(level: channel.level)
+                NeonMeter(level: channel.level)
             }
 
             Button {
@@ -51,23 +52,23 @@ struct ChannelRow: View {
             } label: {
                 Image(systemName: settings.muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
             }
-            .buttonStyle(GelButtonStyle(color: settings.muted ? retro.pink : retro.cyan))
+            .buttonStyle(NeonRingButtonStyle(color: settings.muted ? neon.pink : neon.cyan))
             .help(settings.muted ? L10n.Mixer.unmute : L10n.Mixer.mute)
             .accessibilityLabel(settings.muted ? L10n.Mixer.unmute : L10n.Mixer.mute)
         }
-        .retroPanel()
+        .neonPanel(lit: channel.isPlaying)
     }
 }
 
-/// The app icon in a round chrome porthole.
+/// The app icon in a neon ring that lights up while the app plays.
 private struct Porthole: View {
     let icon: NSImage
     let active: Bool
-    @Environment(\.retro) private var retro
+    @Environment(\.neon) private var neon
 
     var body: some View {
         ZStack {
-            Circle().fill(retro.groove)
+            Circle().fill(neon.well)
             Image(nsImage: icon)
                 .resizable()
                 .frame(width: 26, height: 26)
@@ -75,9 +76,9 @@ private struct Porthole: View {
                 .saturation(active ? 1 : 0.2)
         }
         .frame(width: 38, height: 38)
-        .overlay(Circle().strokeBorder(retro.chromeGradient, lineWidth: 2))
-        .overlay(Circle().strokeBorder(retro.iridescent, lineWidth: 1).padding(2).opacity(active ? 0.9 : 0))
-        .shadow(color: active && retro.isDark ? retro.cyan.opacity(0.5) : .clear, radius: 4)
+        .overlay(Circle().strokeBorder(active ? AnyShapeStyle(neon.tube) : AnyShapeStyle(neon.inkSoft.opacity(0.4)),
+                                       lineWidth: 1.5))
+        .neonGlow(neon.pink, radius: active ? 4 : 0)
     }
 }
 
@@ -88,12 +89,12 @@ private struct Porthole: View {
 private struct OutputMenu: View {
     let channel: Channel
     let model: MixerModel
-    @Environment(\.retro) private var retro
+    @Environment(\.neon) private var neon
 
     var body: some View {
         let choice = model.settings(of: channel).output
         let missing = model.isOutputMissing(for: channel)
-        let tint: Color = missing ? retro.amber : choice == nil ? retro.inkSoft : retro.cyan
+        let tint: Color = missing ? neon.orange : choice == nil ? neon.inkSoft : neon.cyan
         let title = choice.map { missing ? L10n.Mixer.disconnected($0.name) : $0.name }
             ?? model.currentOutput(of: channel)?.name
             ?? L10n.Mixer.noOutput
@@ -126,9 +127,9 @@ private struct OutputMenu: View {
             .foregroundStyle(tint)
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
-            .background(Capsule().fill(tint.opacity(retro.isDark ? 0.14 : 0.12)))
+            .background(Capsule().fill(tint.opacity(neon.isDark ? 0.14 : 0.12)))
             .overlay(Capsule().strokeBorder(tint.opacity(0.45), lineWidth: 1))
-            .shadow(color: choice != nil && retro.isDark ? tint.opacity(0.5) : .clear, radius: 3)
+            .shadow(color: choice != nil && neon.isDark ? tint.opacity(0.5) : .clear, radius: 3)
             .contentShape(Capsule())
         }
         .menuStyle(.button)

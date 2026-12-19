@@ -11,31 +11,31 @@ public struct SettingsView: View {
         SettingsScreen()
             .frame(width: 440)
             .fixedSize(horizontal: false, vertical: true)
-            .retroChassis()
-            .retroThemed()
+            .neonBackground()
+            .neonThemed()
     }
 }
 
 private struct SettingsScreen: View {
     @Environment(Preferences.self) private var preferences
     @Environment(InterfaceLanguage.self) private var interfaceLanguage
-    @Environment(\.retro) private var retro
+    @Environment(\.neon) private var neon
 
     var body: some View {
         @Bindable var preferences = preferences
 
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                ChromeWordmark(size: 15)
+                NeonWordmark(size: 16)
                 Spacer()
                 Label(L10n.Settings.sectionInterface, systemImage: "paintbrush.pointed.fill")
-                    .retroLabel()
+                    .neonLabel()
             }
             .padding(.horizontal, 2)
 
             VStack(spacing: 0) {
                 row(L10n.Settings.appearance) {
-                    RetroSegmentedPicker(selection: $preferences.appearance,
+                    NeonSegmentedPicker(selection: $preferences.appearance,
                                          options: Appearance.allCases.map { ($0, $0.title) })
                 }
                 divider
@@ -45,8 +45,8 @@ private struct SettingsScreen: View {
                     divider
                     HStack {
                         Label(L10n.Settings.restartNeeded, systemImage: "arrow.clockwise.circle.fill")
-                            .font(.system(size: 11, weight: .semibold, design: .rounded))
-                            .foregroundStyle(retro.ink)
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(neon.ink)
                         Spacer()
                         Button(L10n.Settings.restart) { interfaceLanguage.relaunch() }
                             .buttonStyle(PillButtonStyle(prominent: true))
@@ -54,11 +54,11 @@ private struct SettingsScreen: View {
                     .padding(.vertical, 8)
                 }
             }
-            .retroPanel(padding: 12)
+            .neonPanel(padding: 12)
 
             Text(L10n.Settings.footer)
                 .font(.system(size: 11))
-                .foregroundStyle(retro.inkSoft)
+                .foregroundStyle(neon.inkSoft)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 4)
         }
@@ -68,8 +68,8 @@ private struct SettingsScreen: View {
     private func row<Control: View>(_ title: String, @ViewBuilder control: () -> Control) -> some View {
         HStack {
             Text(title)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
-                .foregroundStyle(retro.ink)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundStyle(neon.ink)
             Spacer()
             control()
         }
@@ -78,9 +78,9 @@ private struct SettingsScreen: View {
 
     private var divider: some View {
         Rectangle()
-            .fill(LinearGradient(colors: [retro.bevelDark.opacity(0.5), retro.bevelLight.opacity(0.6)],
-                                 startPoint: .top, endPoint: .bottom))
-            .frame(height: 2)
+            .fill(LinearGradient(colors: [neon.pink.opacity(0), neon.pink.opacity(0.6), neon.cyan.opacity(0.6), neon.cyan.opacity(0)],
+                                 startPoint: .leading, endPoint: .trailing))
+            .frame(height: 1)
     }
 
     /// Automatic (the Mac's language) or one of the languages in the bundle.
@@ -103,10 +103,10 @@ private struct SettingsScreen: View {
             }
         } label: {
             HStack(spacing: 6) {
-                LCDText(current.map(Languages.nativeName) ?? automatic, size: 10.5)
+                NeonReadout(current.map(Languages.nativeName) ?? automatic, size: 10.5)
                 Image(systemName: "chevron.up.chevron.down")
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundStyle(retro.inkSoft)
+                    .foregroundStyle(neon.inkSoft)
             }
             .contentShape(Rectangle())
         }
