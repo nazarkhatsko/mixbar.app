@@ -1,10 +1,12 @@
-<sub>[← MixBar](../../README.uk.md) · [Посібник](guide.md) · [Встановлення](install.md) · [Проблеми](troubleshooting.md) · **Розробка** · [English](../en/development.md)</sub>
+<p align="right"><sub>🌐 <a href="../en/development.md">English</a> · <b>Українська</b></sub></p>
+
+<sub>[← MixBar](../../README.uk.md) · [Посібник](guide.md) · [Встановлення](install.md) · [Проблеми](troubleshooting.md) · **Розробка**</sub>
 
 # 🛠 Розробка
 
 ## Збирання з вихідного коду
 
-Потрібен Xcode 16 або новіший для Swift Testing; MixBar працює на macOS 14.2 і новіших. Збирайте в Xcode 26, як CI і релізи, щоб на macOS 26 перемикач вкладок був у Liquid Glass; старіший Xcode малює звичайну капсулу.
+Потрібен Xcode 16 або новіший. Збирайте в **Xcode 26**, як CI і релізи, щоб на macOS 26 перемикач вкладок був у Liquid Glass.
 
 ```bash
 git clone https://github.com/nazarkhatsko/mixbar.app.git
@@ -14,40 +16,21 @@ make install
 
 | Команда | Що робить |
 |---|---|
-| `make install` | Збирає, встановлює в `~/Applications` і запускає |
-| `make build` | Збирає `build/MixBar.app` |
-| `make run` | Збирає і запускає з `build/` |
-| `make test` | Запускає юніт-тести |
+| `make install` | Зібрати, встановити в `~/Applications` і запустити |
+| `make run` | Зібрати й запустити з `build/` |
+| `make build` | Зібрати `build/MixBar.app` |
+| `make test` | Запустити тести й перевірити переклади |
 | `make package` | Релізні ZIP + DMG у `build/dist/` |
-| `make uninstall` | Видаляє застосунок (гучність застосунків зберігається) |
-| `make clean` | Видаляє кеші збирання. Запустіть після переміщення теки проєкту |
+| `make uninstall` | Видалити застосунок (гучність застосунків зберігається) |
+| `make clean` | Видалити кеш збірки; запускайте після переміщення папки проєкту |
 
 Змінні середовища: `CONFIG=debug`, `VERSION=1.2.0`, `ARCHS="arm64 x86_64"`, `SIGN_IDENTITY="Developer ID Application: …"`, `DEST=/Applications`.
 
-## Релізи
-
-- **CI:** [`ci.yml`](../../.github/workflows/ci.yml) запускає тести і збирає кожен push у `main` і кожен pull request.
-- **Реліз:** [`release.yml`](../../.github/workflows/release.yml) спрацьовує на тег `v*` або публікацію релізу. Збирає універсальний застосунок і додає `MixBar.dmg`, `MixBar-<версія>.dmg`, `MixBar-<версія>.zip` і `SHA256SUMS.txt`.
-
-```bash
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-## 🌐 Переклад MixBar
-
-Кожен рядок має сталий ключ у [`Strings.swift`](../../Sources/UI/Strings.swift); англійський текст є типовим. Щоб додати мову інтерфейсу, наприклад іспанську:
-
-1. Скопіюйте `Resources/en.lproj` у `Resources/es.lproj`.
-2. Перекладіть значення в `Localizable.strings` і `InfoPlist.strings`. `%@` лишіть як є.
-3. Додайте `es` у `CFBundleLocalizations` у [`Resources/Info.plist`](../../Resources/Info.plist).
-4. Запустіть `make strings`: він покаже пропущені ключі й `%@`, що не збігаються з англійською.
-
-Нова мова сама з'явиться в *Налаштування → Мова застосунку*.
+Застосунок підписаний із hardened runtime і дозволами на аудіовхід і камеру ([`MixBar.entitlements`](../../Resources/MixBar.entitlements)); без них macOS мовчки не дає ні звуку для перехоплення, ні камери.
 
 ## Архітектура
 
-MixBar — це Swift-пакет, поділений на шари. Кожен модуль залежить лише від шарів вище, тож модель нічого не знає про AppKit, а екран нічого не знає про вікна.
+Swift-пакет із шарів; кожен модуль залежить лише від тих, що вище.
 
 ```
 Core ─────────────┐
@@ -59,17 +42,41 @@ Core ─────────────┐
 
 | Модуль | Що всередині |
 |---|---|
-| `Core` | Розрахунок гучності, налаштування застосунків і тема (`Preferences`), назви мов, групування допоміжних процесів під їхнім застосунком. Лише Foundation, покрито тестами |
-| `Platform` | Core Audio: аудіопроцеси, пристрої виводу та вводу (`AudioInput`: мікрофон за замовчуванням, гучність, вимкнення), камери та прев'ю камери (`Cameras`, `CameraPreview`), `ProcessTap` (tap → aggregate device → гучність → вивід), назви та іконки застосунків, вибір мови інтерфейсу (`InterfaceLanguage`) |
-| `UI` | Рядки (`L10n`), палітра, індикатор рівня, кнопки, значення середовища |
-| `Features/Mixer` | `MixerModel` (які застосунки грають, перехоплення їхнього звуку), `MicrophoneModel` (пристрій вводу, вимкнення, хто слухає), `CameraModel` (камери та прев'ю) і екран мікшера з вкладками «Звук», «Мікрофон» і «Камера» |
-| `Features/Settings` | Вікно налаштувань (тема й мова застосунку) і вікно «Про MixBar» |
-| `MixBar` | `main.swift`, `AppDelegate`, композиційний корінь (`AppEnvironment`), іконка в рядку меню, меню, вікна налаштувань і «Про MixBar» |
+| `Core` | Обчислення гучності, налаштування застосунків, параметри. Лише Foundation, покритий тестами |
+| `Platform` | Core Audio й AVFoundation: аудіопроцеси, пристрої, мікрофон, камери, `ProcessTap` |
+| `UI` | Рядки (`L10n`), палітра, спільні елементи |
+| `Features/Mixer` | `MixerModel`, `MicrophoneModel`, `CameraModel` і мікшер із трьома вкладками |
+| `Features/Settings` | Вікна налаштувань і «Про MixBar» |
+| `MixBar` | `AppDelegate`, `AppEnvironment`, іконка в рядку меню, меню й вікна |
 
 ### Шлях звуку
 
 ```
-застосунок ──▶ process tap (оригінал заглушено) ──▶ приватний aggregate device ──▶ IOProc × гучність ──▶ вивід
+застосунок ──▶ process tap (оригінал без звуку) ──▶ приватний aggregate device ──▶ IOProc × гучність ──▶ вивід
 ```
 
-IOProc працює в потоці реального часу: без виділення пам'яті та блокувань. Гучність і пікове значення передаються через звичайні вказівники на `Float`.
+IOProc працює в потоці реального часу: жодних виділень пам'яті, блокувань чи викликів Swift runtime, що можуть заблокувати. Застосунок перехоплюється, лише коли цього вимагають його налаштування; решта звучить звичайним шляхом.
+
+## 🌐 Переклад
+
+Кожен рядок має сталий ключ у [`Strings.swift`](../../Sources/UI/Strings.swift), англійська — за замовчуванням. Щоб додати мову, наприклад іспанську:
+
+1. Скопіюйте `Resources/en.lproj` у `Resources/es.lproj` і перекладіть `Localizable.strings` та `InfoPlist.strings`. `%@` лишайте як є.
+2. Додайте `es` до `CFBundleLocalizations` в [`Info.plist`](../../Resources/Info.plist).
+3. Запустіть `make strings`, щоб побачити пропущені ключі.
+
+Після цього мова з'явиться в «Налаштування → Мова застосунку».
+
+## Релізи
+
+- [`ci.yml`](../../.github/workflows/ci.yml) запускає тести й збирання на кожен push у `main` і кожен pull request.
+- [`release.yml`](../../.github/workflows/release.yml) запускається на тег `v*` і додає `MixBar.dmg`, `MixBar-<version>.dmg`, `MixBar-<version>.zip` і `SHA256SUMS.txt`.
+
+```bash
+git tag -a v1.2.0 -m "MixBar 1.2.0"
+git push origin v1.2.0
+```
+
+## Повідомлення комітів
+
+[Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <subject>`, англійською, у наказовому способі, до 72 символів — `feat(mixer): pick an output device per app`, `fix(audio): …`, `docs: …`. Одна логічна зміна на коміт; `main` завжди має збиратися й проходити `make test`.

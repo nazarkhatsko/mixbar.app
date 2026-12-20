@@ -1,28 +1,42 @@
-<sub>[← MixBar](../../README.md) · [Guide](guide.md) · [Install](install.md) · **Troubleshooting** · [Development](development.md) · [Українська](../uk/troubleshooting.md)</sub>
+<p align="right"><sub>🌐 <b>English</b> · <a href="../uk/troubleshooting.md">Українська</a></sub></p>
+
+<sub>[← MixBar](../../README.md) · [Guide](guide.md) · [Install](install.md) · **Troubleshooting** · [Development](development.md)</sub>
 
 # 🩺 Troubleshooting
 
 ### “Couldn't control the sound of …”
 
-MixBar has no permission to capture app audio. Open **System Settings → Privacy & Security → Screen & System Audio Recording** and turn MixBar on (the mixer's *Open Settings…* button goes there). Then move the slider again.
+MixBar isn't allowed to capture app audio. Open **System Settings → Privacy & Security → Screen & System Audio Recording** (the *Open Settings…* button in the mixer takes you there), turn MixBar on and move the slider again.
 
 ### The slider moves but nothing changes
 
-- The app may not be playing right now: rows marked *paused* show apps that played earlier.
-- Try quitting and reopening MixBar. Taps are rebuilt from scratch.
+- The app may not be playing right now: rows marked *paused* played earlier.
+- Quit and reopen MixBar to set everything up from scratch.
 
-### What is “System Sounds”?
+### An app is missing
 
-Alerts and interface sounds (an error beep, a sent message, the charger sound) come from macOS's own sound processes. MixBar groups them into one row, so you can make alerts quieter than your music. Other background system processes are hidden.
+An app shows up once it plays sound. Background helpers show under the app they belong to — Safari's web audio under Safari.
 
-### An app I expect is missing
+### An app stays silent after MixBar crashed
 
-MixBar lists an app once it has played sound. Background helpers without a window are hidden unless they belong to an app you have open: Safari's and Mail's web audio, for example, shows under Safari and Mail.
+macOS gives the sound back when MixBar quits. If an app is still silent, quit and reopen that app.
 
-### An app is silent after MixBar crashed
+### The microphone stays muted
 
-macOS gives the sound back once MixBar's process ends. If an app stays silent, quit and reopen that app.
+Open MixBar again: it unmutes the microphone at launch. Or unmute it on the *Microphone* tab.
 
-### macOS asks for the permission after every build
+### The camera preview says access is denied
 
-Builds from `scripts/build.sh` are signed with a stable identifier, so the permission survives rebuilds. If it keeps asking, remove MixBar from the list in Privacy & Security and allow it once more.
+Open **System Settings → Privacy & Security → Camera** (the button in the preview takes you there) and turn MixBar on. If MixBar isn't in the list, reset the permission and press *Show Preview* again:
+
+```bash
+tccutil reset Camera local.mixbar.app
+```
+
+### macOS says the app is damaged or from an unidentified developer
+
+The app isn't notarized. Right-click MixBar → **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/MixBar.app
+```

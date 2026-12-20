@@ -1,3 +1,5 @@
+<p align="right"><sub>🌐 <a href="README.md">English</a> · <b>Українська</b></sub></p>
+
 <div align="center">
 
 <img src="docs/images/icon.png" alt="Іконка MixBar" width="128">
@@ -21,20 +23,20 @@
 <tr>
 <td width="33%" valign="top" align="center">
 
-### 🎚 Гучність кожного застосунку
-Кожен застосунок, що грає звук, отримує свій повзунок, від тиші до 150%.
+### 🔊 Звук
+Кожен застосунок має свою гучність, вимкнення звуку й пристрій виводу. Ті, яких ви не чіпали, звучать як завжди.
 
 </td>
 <td width="33%" valign="top" align="center">
 
-### 🔇 Без звуку для одного
-Вимкніть галасливу вкладку чи гру, не чіпаючи решту.
+### 🎙 Мікрофон
+Виберіть вхід, налаштуйте рівень, вимкніть його для всіх і подивіться, хто слухає.
 
 </td>
 <td width="33%" valign="top" align="center">
 
-### 💾 Пам'ятає
-Гучність зберігається між запусками. Застосунки, яких ви не чіпали, звучать як завжди.
+### 📷 Камера
+Гляньте, як ви виглядаєте перед дзвінком, — у дзеркальному чи справжньому прев'ю.
 
 </td>
 </tr>
@@ -53,7 +55,5 @@ curl -fsSL https://raw.githubusercontent.com/nazarkhatsko/mixbar.app/main/script
 <div align="center">
 
 [📖 Посібник](docs/uk/guide.md) · [🚀 Встановлення](docs/uk/install.md) · [🩺 Проблеми](docs/uk/troubleshooting.md) · [🛠 Розробка](docs/uk/development.md)
-
-[English](README.md)
 
 </div>

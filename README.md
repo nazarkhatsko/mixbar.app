@@ -1,3 +1,5 @@
+<p align="right"><sub>🌐 <b>English</b> · <a href="README.uk.md">Українська</a></sub></p>
+
 <div align="center">
 
 <img src="docs/images/icon.png" alt="MixBar icon" width="128">
@@ -21,20 +23,20 @@ A tiny menu-bar mixer for macOS. Turn the music down, the call up, mute the brow
 <tr>
 <td width="33%" valign="top" align="center">
 
-### 🎚 Per-app volume
-Every app playing sound gets its own slider, from silent to 150%.
+### 🔊 Sound
+Every app gets its own volume, mute and output device. Apps you never touched keep their normal sound.
 
 </td>
 <td width="33%" valign="top" align="center">
 
-### 🔇 Mute one app
-Silence a noisy tab or game without touching anything else.
+### 🎙 Microphone
+Pick the input, set its level, mute it for every app and see who is listening.
 
 </td>
 <td width="33%" valign="top" align="center">
 
-### 💾 Remembers
-Volumes stick between launches. Apps you never touched keep their normal sound.
+### 📷 Camera
+Check how you look before a call, with a mirrored or true preview.
 
 </td>
 </tr>
@@ -53,7 +55,5 @@ curl -fsSL https://raw.githubusercontent.com/nazarkhatsko/mixbar.app/main/script
 <div align="center">
 
 [📖 Guide](docs/en/guide.md) · [🚀 Install](docs/en/install.md) · [🩺 Troubleshooting](docs/en/troubleshooting.md) · [🛠 Development](docs/en/development.md)
-
-[Українською](README.uk.md)
 
 </div>

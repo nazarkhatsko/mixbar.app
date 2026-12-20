@@ -1,43 +1,49 @@
-<sub>[← MixBar](../../README.md) · [Guide](guide.md) · **Install** · [Troubleshooting](troubleshooting.md) · [Development](development.md) · [Українська](../uk/install.md)</sub>
+<p align="right"><sub>🌐 <b>English</b> · <a href="../uk/install.md">Українська</a></sub></p>
+
+<sub>[← MixBar](../../README.md) · [Guide](guide.md) · **Install** · [Troubleshooting](troubleshooting.md) · [Development](development.md)</sub>
 
 # 🚀 Install
 
-MixBar needs **macOS 14.2** or later.
+**Requires** macOS 14.2 or later, on Apple silicon or Intel.
 
-## Disk image
+## Download
 
-1. Download [**MixBar.dmg**](https://github.com/nazarkhatsko/mixbar.app/releases/latest/download/MixBar.dmg).
-2. Open it and drag MixBar into *Applications*.
-3. The app is not notarized. If macOS blocks it, right-click MixBar → **Open**, or run:
+1. Download **[MixBar.dmg](https://github.com/nazarkhatsko/mixbar.app/releases/latest/download/MixBar.dmg)** from the latest release.
+2. Open it and drag **MixBar** into *Applications*.
+3. The app isn't notarized, so open it the first time with right-click → **Open**.
+
+If macOS still blocks it, run:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/MixBar.app
 ```
 
-## Terminal
+All versions are on the [Releases](https://github.com/nazarkhatsko/mixbar.app/releases) page.
+
+## One-line install
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/nazarkhatsko/mixbar.app/main/scripts/remote-install.sh | bash
 ```
 
-Run the same command again to update. Options: `MIXBAR_VERSION=v1.2.0`, `MIXBAR_DEST=/Applications`.
+This installs the latest release into `~/Applications` and launches it. Run it again any time to update.
 
 ## From source
 
-```bash
-git clone https://github.com/nazarkhatsko/mixbar.app.git
-cd mixbar.app
-make install
-```
+See [Development](development.md).
 
-## Permission
+## Permissions
 
-The first time you move a slider, macOS asks to allow **audio recording**. MixBar needs it to take over an app's sound. Nothing is recorded or saved.
+macOS asks once, when a feature first needs it:
+
+| Permission | When | Why |
+|---|---|---|
+| **Audio recording** | You first move a slider | To take over that app's sound. Nothing is recorded or saved |
+| **Camera** | You first press *Show Preview* | For the preview. Nothing leaves your Mac |
 
 ## Uninstall
 
 ```bash
-make uninstall
+rm -rf ~/Applications/MixBar.app /Applications/MixBar.app   # the app
+defaults delete local.mixbar.app                            # your per-app volumes (optional)
 ```
-
-or delete `MixBar.app`. Per-app volumes stay in `local.mixbar.app` preferences: `defaults delete local.mixbar.app` removes them.

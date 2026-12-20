@@ -1,53 +1,56 @@
-<sub>[← MixBar](../../README.md) · **Guide** · [Install](install.md) · [Troubleshooting](troubleshooting.md) · [Development](development.md) · [Українська](../uk/guide.md)</sub>
+<p align="right"><sub>🌐 <b>English</b> · <a href="../uk/guide.md">Українська</a></sub></p>
+
+<sub>[← MixBar](../../README.md) · **Guide** · [Install](install.md) · [Troubleshooting](troubleshooting.md) · [Development](development.md)</sub>
 
 # 📖 Guide
 
-## The mixer
+Click the sliders icon in the menu bar to open the mixer. The switch at the top picks a tab: 🔊 **Sound**, 🎙 **Microphone** or 📷 **Camera**. Right-click the icon for *About MixBar*, *Settings…*, *Mute Microphone* and *Quit MixBar*.
 
-Click the sliders icon in the menu bar. The switch at the top picks the *Sound*, *Microphone* or *Camera* tab. *Sound* lists every app that is playing sound, or has played since MixBar started:
+## 🔊 Sound
 
-- **Slider:** 0% is silent, 100% is unchanged, up to 150% boosts a quiet app. The percentage turns amber above 100%.
-- **Meter:** how loud the app is right now. It shows once MixBar controls the app's sound.
-- **Device** (the chip under the app's name): where this app plays. Click it to pick a device of its own, for example Spotify on a Bluetooth speaker and Safari on the MacBook speakers. Grey means *System Output*: the app follows whatever macOS plays through. Blue means a device picked for this app. If the device disconnects, the app moves to the system output and goes back once the device returns.
-- **Speaker button:** mute or unmute the app. The slider keeps its position.
-- **Playing now** (under the apps): each device with the icons of the apps playing on it, and an equalizer. The bars dance with the loudest app MixBar controls and settle into dots when it goes quiet. Other apps aren't measured: macOS only says their audio stream is open, which many apps keep open while paused, so for them the bars stand still at half height. An app measured silent for 2 seconds shows as *paused* and leaves this list.
+Every app that plays sound gets its own row.
 
-Right-click the icon for *About*, *Settings*, *Mute Microphone* and *Quit*.
+| Control | What it does |
+|---|---|
+| **Slider** | 0 % is silent, 100 % is unchanged, up to 150 % boosts a quiet app (the number turns amber) |
+| **Device** chip | Where this app plays. Grey follows the system output; pick a device to send just this app there, e.g. Spotify to a Bluetooth speaker |
+| **Speaker button** | Mute or unmute the app; the slider keeps its place |
+| **Meter** | How loud the app is right now |
 
-## The microphone
+**Playing now**, under the apps, shows each device with the apps playing on it. An app that has been silent for a few seconds is marked *paused*.
 
-Switch the mixer to the *Microphone* tab. Unlike sound, the microphone is one setting for the whole Mac: macOS has no per-app input.
+## 🎙 Microphone
 
-- **Device** (the chip under *Microphone*): the microphone every app records from — built in, a headset, AirPods, a USB microphone.
-- **Slider:** the microphone's input volume. Some USB microphones have none; then the slider is hidden.
-- **Microphone button** (or *Mute Microphone* in the right-click menu): mute or unmute the microphone for every app. While it's muted, the menu-bar icon turns into a crossed-out microphone. MixBar uses the device's own mute, or turns its volume down to 0 and puts it back. Quitting MixBar always gives the microphone back.
-- **Listening now:** the apps recording from the microphone right now, such as Zoom or a browser tab in a call.
+The microphone is one setting for the whole Mac: macOS has no per-app input.
 
-## The camera
+| Control | What it does |
+|---|---|
+| **Device** chip | The microphone every app records from |
+| **Slider** | Input volume (hidden for microphones that have none) |
+| **Microphone button** | Mute or unmute it for every app. The menu-bar icon turns into a crossed-out microphone while it's muted |
 
-The *Camera* tab shows a preview of your cameras — built in, an iPhone through Continuity Camera, a USB webcam.
+**Listening now** shows the apps recording right now, such as Zoom or a browser tab in a call. Quitting MixBar always unmutes the microphone.
 
-- **Show Preview:** turns the camera on so you can check how you look before a call. The first time, macOS asks to allow MixBar to use the camera. The camera light is on while the preview shows; *Hide*, another tab or closing the mixer turns it off.
-- **Mirror:** on (the default), the preview shows you as in a mirror; off, as the other people in a call see you. It changes only MixBar's preview: other apps take the picture straight from the camera.
-- **Cameras:** with more than one, click a camera to preview it.
+## 📷 Camera
 
-macOS has no switch to turn a camera off for every app, and doesn't reliably tell which camera another app is using, so MixBar shows neither.
+Check how you look before a call.
 
-## Settings
+| Control | What it does |
+|---|---|
+| **Show Preview** | Turns the camera on. The camera light is on while you see it; *Hide*, another tab or closing the mixer turns it off |
+| **Mirror** | On: you as in a mirror. Off: as others in a call see you. Changes only this preview |
+| **Cameras** | With more than one (built in, iPhone, USB), click the one to preview |
 
-Open *Settings…* from the mixer's footer or the right-click menu (⌘,):
+## ⚙️ Settings
 
-- **Appearance:** *Auto* follows your Mac, or pick *Light* or *Dark* for MixBar alone.
-- **App language:** English or Ukrainian. *Automatic* uses your Mac's language. A new language takes effect after *Restart Now*.
+Open from the mixer's footer or with ⌘,.
 
-## How it works
+- **Appearance:** *Auto* follows your Mac, or pick *Light* or *Dark*.
+- **App language:** English or Ukrainian; *Automatic* follows your Mac.
 
-Apps you never touched play exactly as before. When you move an app's slider away from 100% (or mute it), MixBar takes over that app's sound with a Core Audio *process tap*. It mutes the original, applies your volume and plays the result on the same output. When you quit MixBar, every app gets its normal sound back.
+## 💡 Good to know
 
-Browsers and Electron apps play sound from helper processes. MixBar shows them under the app you know, with one slider.
-
-## Remembered settings
-
-Volumes, mute and output devices are saved per app. The next time the app plays sound, MixBar applies them right away.
-
-When you switch the output (for example, connect AirPods), MixBar follows it automatically.
+- **Apps you never touched play exactly as before.** MixBar steps in only when you change an app's volume, mute it or pick its device, and gives every app its normal sound back when it quits.
+- **Your settings stick.** Volume, mute and device are remembered per app and applied the next time it plays.
+- **Helpers are grouped.** Browsers and Electron apps play through helper processes; they show as one row under the app you know.
+- **System Sounds** is one row for alerts and interface sounds, so they can be quieter than your music.
