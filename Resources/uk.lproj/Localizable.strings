@@ -2,7 +2,8 @@
 
 /* about */
 "about.madeBy" = "Зроблено за чашкою кави Назаром Хацком ☕";
-"about.openSource" = "Проєкт з відкритим вихідним кодом";
+"about.source" = "Код на GitHub";
+"about.version" = "Версія %@";
 
 /* menu */
 "menu.about" = "Про MixBar";

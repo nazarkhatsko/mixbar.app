@@ -3,7 +3,8 @@
 
 /* about */
 "about.madeBy" = "Made over a cup of coffee by Nazar Khatsko ☕";
-"about.openSource" = "An open-source project";
+"about.source" = "Source on GitHub";
+"about.version" = "Version %@";
 
 /* menu */
 "menu.about" = "About MixBar";

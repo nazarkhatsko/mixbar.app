@@ -8,11 +8,14 @@ import SwiftUI
 @MainActor
 final class StandardWindowController: NSObject, NSWindowDelegate {
     private let title: String
+    private let chromeless: Bool
     private let content: () -> AnyView
     private var window: NSWindow?
 
-    init(title: String, content: @escaping () -> AnyView) {
+    /// `chromeless`: no title bar or minimize and zoom buttons, the content running up to the top (About).
+    init(title: String, chromeless: Bool = false, content: @escaping () -> AnyView) {
         self.title = title
+        self.chromeless = chromeless
         self.content = content
     }
 
@@ -38,6 +41,14 @@ final class StandardWindowController: NSObject, NSWindowDelegate {
     private func makeWindow() -> NSWindow {
         let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.title = title
+        if chromeless {
+            window.styleMask.insert(.fullSizeContentView)
+            window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
+            window.isMovableByWindowBackground = true
+            window.standardWindowButton(.miniaturizeButton)?.isHidden = true
+            window.standardWindowButton(.zoomButton)?.isHidden = true
+        }
         window.isReleasedWhenClosed = false
         window.contentViewController = NSHostingController(rootView: content())
         window.delegate = self

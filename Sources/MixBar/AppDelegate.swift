@@ -13,6 +13,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
     private lazy var settings = StandardWindowController(title: L10n.Settings.title) { [unowned self] in
         AnyView(SettingsView().environment(app, actions: actions))
     }
+    private lazy var about = StandardWindowController(title: L10n.Menu.about, chromeless: true) {
+        let info = Bundle.main.infoDictionary ?? [:]
+        // The localized NSHumanReadableCopyright from InfoPlist.strings holds the tagline.
+        let tagline = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String ?? ""
+        return AnyView(AboutView(
+            icon: NSApp.applicationIconImage,
+            version: info["CFBundleShortVersionString"] as? String ?? "",
+            tagline: tagline,
+            repository: Self.repository))
+    }
 
     init(app: AppEnvironment) {
         self.app = app
@@ -52,42 +62,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     @objc func showAbout() {
         statusItem?.closePopover()
-        NSApp.activateForcibly()
-        // The tagline goes into the credits, right under the version, so the copyright slot at the bottom stays empty.
-        NSApp.orderFrontStandardAboutPanel(options: [.credits: Self.credits, NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): ""])
+        about.show()
     }
 
     static let repository = URL(string: "https://github.com/nazarkhatsko/mixbar.app")!
-
-    /// Under the version in the About window: the tagline, who made it, and a link to the source.
-    private static var credits: NSAttributedString {
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.alignment = .center
-        paragraph.paragraphSpacing = 6
-        let tagline: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 11, weight: .medium),
-            .foregroundColor: NSColor.labelColor,
-            .paragraphStyle: paragraph,
-        ]
-        let base: [NSAttributedString.Key: Any] = [
-            .font: NSFont.systemFont(ofSize: 11),
-            .foregroundColor: NSColor.secondaryLabelColor,
-            .paragraphStyle: paragraph,
-        ]
-
-        let credits = NSMutableAttributedString()
-        // The localized NSHumanReadableCopyright from InfoPlist.strings.
-        if let line = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String {
-            credits.append(NSAttributedString(string: line + "\n", attributes: tagline))
-        }
-        credits.append(NSAttributedString(string: L10n.About.madeBy + "\n", attributes: base))
-        // The description itself is the link; hovering shows the address.
-        var link = base
-        link[.link] = repository
-        link[.toolTip] = repository.absoluteString
-        credits.append(NSAttributedString(string: L10n.About.openSource, attributes: link))
-        return credits
-    }
 
     @objc func openSettings() {
         statusItem?.closePopover()
@@ -133,13 +111,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     // MARK: Appearance
 
-    /// Applies the theme from Settings to the popover and the Settings window, now and whenever it changes.
+    /// Applies the theme from Settings to the popover and the Settings and About windows, now and whenever it changes.
     /// Not to `NSApp`: that would also recolor the menu-bar icon, which must match the menu bar instead.
     private func followAppearance() {
         withObservationTracking {
             let appearance = app.preferences.appearance.nsAppearance
             statusItem?.appearance = appearance
             settings.appearance = appearance
+            about.appearance = appearance
         } onChange: {
             Task { @MainActor [weak self] in self?.followAppearance() }
         }

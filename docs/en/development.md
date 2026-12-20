@@ -63,8 +63,8 @@ Core ─────────────┐
 | `Platform` | Core Audio: audio processes, output and input devices (`AudioInput`: default microphone, volume, mute), cameras and the camera preview (`Cameras`, `CameraPreview`), `ProcessTap` (tap → aggregate device → gain → output), app names and icons, the interface language override (`InterfaceLanguage`) |
 | `UI` | Strings (`L10n`), palette, level meter, buttons, environment values |
 | `Features/Mixer` | `MixerModel` (which apps play, taking them over), `MicrophoneModel` (input device, mute, who is listening), `CameraModel` (cameras and the preview) and the mixer screen with its Sound, Microphone and Camera tabs |
-| `Features/Settings` | The Settings window: theme and app language |
-| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus and the Settings window |
+| `Features/Settings` | The Settings window (theme and app language) and the About window |
+| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus and the Settings and About windows |
 
 ### The audio path
 
