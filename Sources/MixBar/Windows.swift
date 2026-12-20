@@ -18,6 +18,10 @@ final class StandardWindowController: NSObject, NSWindowDelegate {
 
     func show() {
         let window = self.window ?? makeWindow()
+        if !window.isVisible {
+            // Open on the display the user is working on, not wherever the window was last time.
+            center(window, on: NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main)
+        }
         // Order matters: become a regular app, take focus, and only then bring the window up.
         // Ordered front while MixBar was still inactive, the window stayed behind the app in use.
         NSApp.setActivationPolicy(.regular)
@@ -37,8 +41,15 @@ final class StandardWindowController: NSObject, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.contentViewController = NSHostingController(rootView: content())
         window.delegate = self
-        window.center()
+        // Come to the Space in use instead of switching the user back to the one it was first opened on.
+        window.collectionBehavior = [.moveToActiveSpace]
         self.window = window
         return window
+    }
+
+    private func center(_ window: NSWindow, on screen: NSScreen?) {
+        guard let visible = screen?.visibleFrame else { return window.center() }
+        let size = window.frame.size
+        window.setFrameOrigin(NSPoint(x: visible.midX - size.width / 2, y: visible.midY - size.height / 2))
     }
 }
