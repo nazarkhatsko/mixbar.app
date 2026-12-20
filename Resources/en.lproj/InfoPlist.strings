@@ -1,3 +1,4 @@
-/* Texts from Info.plist that macOS shows (the audio recording prompt, the About window). */
+/* Texts from Info.plist that macOS shows (the audio recording and camera prompts, the About window). */
 "NSAudioCaptureUsageDescription" = "MixBar routes each app's sound through its own volume slider.";
 "NSHumanReadableCopyright" = "A volume knob for every app";
+"NSCameraUsageDescription" = "MixBar shows a camera preview so you can check how you look before a call.";

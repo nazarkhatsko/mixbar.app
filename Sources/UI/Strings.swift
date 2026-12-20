@@ -83,6 +83,27 @@ public enum L10n {
         public static var tabSound: String { String(localized: "mixer.tab.sound", defaultValue: "Sound") }
     }
 
+    public enum Camera {
+        public static var title: String { String(localized: "camera.title", defaultValue: "Camera") }
+        public static var showPreview: String { String(localized: "camera.preview.show", defaultValue: "Show Preview") }
+        public static var hidePreview: String { String(localized: "camera.preview.hide", defaultValue: "Hide") }
+        public static var mirror: String { String(localized: "camera.mirror", defaultValue: "Mirror") }
+        public static var mirrorHelp: String {
+            String(localized: "camera.mirror.help",
+                   defaultValue: "Turn off to see yourself as others in a call do. Only this preview changes.")
+        }
+        public static var previewNote: String {
+            String(localized: "camera.preview.note", defaultValue: "The camera light is on while the preview shows.")
+        }
+        public static var list: String { String(localized: "camera.list", defaultValue: "Cameras") }
+        public static var pickHelp: String { String(localized: "camera.pick.help", defaultValue: "Preview this camera") }
+        public static var none: String { String(localized: "camera.none", defaultValue: "No camera connected.") }
+        public static var denied: String {
+            String(localized: "camera.denied",
+                   defaultValue: "Allow MixBar in System Settings → Privacy & Security → Camera to see the preview.")
+        }
+    }
+
     public enum Microphone {
         public static var title: String { String(localized: "mic.title", defaultValue: "Microphone") }
         public static var deviceHelp: String {

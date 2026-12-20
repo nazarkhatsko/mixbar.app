@@ -67,6 +67,7 @@ public final class Preferences {
         static let apps = "apps"
         static let appearance = "appearance"
         static let microphoneMute = "microphoneMute"
+        static let cameraMirrored = "cameraMirrored"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -76,6 +77,9 @@ public final class Preferences {
 
     /// Light, dark or following the Mac.
     public var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) } }
+
+    /// The camera preview shows you as in a mirror (true, the default) or as others see you.
+    public var cameraMirrored: Bool { didSet { defaults.set(cameraMirrored, forKey: Key.cameraMirrored) } }
 
     /// Set while MixBar keeps the microphone muted.
     public var microphoneMute: MicrophoneMute? {
@@ -87,6 +91,7 @@ public final class Preferences {
         apps = defaults.data(forKey: Key.apps)
             .flatMap { try? JSONDecoder().decode([String: AppSettings].self, from: $0) } ?? [:]
         appearance = defaults.string(forKey: Key.appearance).flatMap(Appearance.init(rawValue:)) ?? .system
+        cameraMirrored = defaults.object(forKey: Key.cameraMirrored) as? Bool ?? true
         microphoneMute = defaults.data(forKey: Key.microphoneMute)
             .flatMap { try? JSONDecoder().decode(MicrophoneMute.self, from: $0) }
     }

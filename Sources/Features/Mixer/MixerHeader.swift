@@ -4,9 +4,9 @@ import Platform
 import UI
 
 /// The mixer's two tabs.
-enum MixerTab: Hashable { case sound, microphone }
+enum MixerTab: Hashable { case sound, microphone, camera }
 
-/// The top of the mixer: the wordmark and the Sound / Microphone switch.
+/// The top of the mixer: the wordmark and the Sound / Microphone / Camera switch.
 struct MixerHeader: View {
     @Binding var tab: MixerTab
 
@@ -15,16 +15,34 @@ struct MixerHeader: View {
             IconTile(symbol: "slider.vertical.3")
             Text("MixBar")
                 .font(.system(size: 13, weight: .semibold))
+                .fixedSize()
             Spacer()
+            // Icons, so three tabs fit next to the wordmark in every language; the names are their labels.
             Picker(selection: $tab) {
-                Text(L10n.Mixer.tabSound).tag(MixerTab.sound)
-                Text(L10n.Microphone.title).tag(MixerTab.microphone)
+                tabIcon("speaker.wave.2.fill", L10n.Mixer.tabSound).tag(MixerTab.sound)
+                tabIcon("mic.fill", L10n.Microphone.title).tag(MixerTab.microphone)
+                tabIcon("video.fill", L10n.Camera.title).tag(MixerTab.camera)
             } label: {
                 EmptyView()
             }
             .pickerStyle(.segmented)
             .labelsHidden()
             .fixedSize()
+            .help(title(of: tab))
+        }
+    }
+
+    private func tabIcon(_ symbol: String, _ title: String) -> some View {
+        Image(systemName: symbol)
+            .accessibilityLabel(title)
+            .frame(width: 36)
+    }
+
+    private func title(of tab: MixerTab) -> String {
+        switch tab {
+        case .sound: L10n.Mixer.tabSound
+        case .microphone: L10n.Microphone.title
+        case .camera: L10n.Camera.title
         }
     }
 }

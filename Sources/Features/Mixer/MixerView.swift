@@ -3,16 +3,18 @@ import Core
 import UI
 
 /// The popover under the menu-bar icon: a tab with a slider and an output device for every app playing
-/// sound, and a tab for the microphone.
+/// sound, a tab for the microphone and one for the camera.
 public struct MixerView: View {
     public static let width: CGFloat = 340
 
     let model: MixerModel
     let microphone: MicrophoneModel
+    let camera: CameraModel
     @State private var tab = MixerTab.sound
     @Environment(\.appActions) private var actions
 
-    public init(model: MixerModel, microphone: MicrophoneModel) {
+    public init(model: MixerModel, microphone: MicrophoneModel, camera: CameraModel) {
+        self.camera = camera
         self.model = model
         self.microphone = microphone
     }
@@ -27,6 +29,7 @@ public struct MixerView: View {
             switch tab {
             case .sound: sound
             case .microphone: MicrophoneView(model: microphone)
+            case .camera: CameraView(model: camera)
             }
 
             Divider()

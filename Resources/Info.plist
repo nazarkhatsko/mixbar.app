@@ -35,6 +35,8 @@
 	<true/>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>MixBar shows a camera preview so you can check how you look before a call.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>A volume knob for every app</string>
 	<key>NSAudioCaptureUsageDescription</key>

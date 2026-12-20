@@ -20,19 +20,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make(commands: self)
-        let mixer = MixerView(model: app.mixer, microphone: app.microphone)
+        let mixer = MixerView(model: app.mixer, microphone: app.microphone, camera: app.camera)
         statusItem = StatusItemController(
             content: AnyView(mixer.environment(app, actions: actions)),
             menu: StatusMenu.make(commands: self))
         followAppearance()
         app.mixer.start()
         app.microphone.start()
+        app.camera.start()
         followMicrophone()
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         app.mixer.stop() // give every app its normal sound back
         app.microphone.stop() // and the microphone
+        app.camera.stop()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -42,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             showAbout: { [weak self] in self?.showAbout() },
             openSettings: { [weak self] in self?.openSettings() },
             openPrivacySettings: { [weak self] in self?.openPrivacySettings() },
+            openCameraSettings: { [weak self] in self?.openCameraSettings() },
             quit: { NSApp.terminate(nil) })
     }
 
@@ -101,6 +104,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
             return app.microphone.device != nil
         }
         return true
+    }
+
+    func openCameraSettings() {
+        statusItem?.closePopover()
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Camera") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     @objc func openPrivacySettings() {

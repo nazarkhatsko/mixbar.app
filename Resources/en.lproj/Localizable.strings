@@ -58,3 +58,15 @@
 "mic.listeners" = "Listening now";
 "mic.noListeners" = "No app is using the microphone.";
 "mic.tooltip.muted" = "MixBar — microphone muted";
+
+/* camera */
+"camera.title" = "Camera";
+"camera.preview.show" = "Show Preview";
+"camera.preview.hide" = "Hide";
+"camera.mirror" = "Mirror";
+"camera.mirror.help" = "Turn off to see yourself as others in a call do. Only this preview changes.";
+"camera.preview.note" = "The camera light is on while the preview shows.";
+"camera.list" = "Cameras";
+"camera.pick.help" = "Preview this camera";
+"camera.none" = "No camera connected.";
+"camera.denied" = "Allow MixBar in System Settings → Privacy & Security → Camera to see the preview.";

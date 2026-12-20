@@ -5,5 +5,8 @@
 	<!-- Hardened runtime: allow audio capture (Core Audio process taps). -->
 	<key>com.apple.security.device.audio-input</key>
 	<true/>
+	<!-- Hardened runtime: allow the camera (the preview on the Camera tab). -->
+	<key>com.apple.security.device.camera</key>
+	<true/>
 </dict>
 </plist>

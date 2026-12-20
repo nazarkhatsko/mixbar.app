@@ -267,3 +267,14 @@ private func scratchDefaults() -> UserDefaults {
         #expect(Preferences(defaults: defaults).microphoneMute == nil)
     }
 }
+
+// MARK: - Camera
+
+@Suite @MainActor struct CameraMirrorTests {
+    @Test func mirrorsUntilTurnedOff() {
+        let defaults = scratchDefaults()
+        #expect(Preferences(defaults: defaults).cameraMirrored)
+        Preferences(defaults: defaults).cameraMirrored = false
+        #expect(!Preferences(defaults: defaults).cameraMirrored)
+    }
+}
