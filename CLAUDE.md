@@ -1,7 +1,8 @@
 # MixBar
 
-A macOS menu-bar mixer: volume, mute and output device per app (Swift package, SwiftUI + AppKit,
-Core Audio process taps). Architecture, build commands and conventions:
+A macOS menu-bar app for sound, microphone and camera: volume, mute and output device per app, the
+input device and its mute, and a camera preview (Swift package, SwiftUI + AppKit, Core Audio process
+taps, AVFoundation). Architecture, build commands and conventions:
 [docs/en/development.md](docs/en/development.md).
 
 - Build and test with `make test` and `make build`; `make run` builds and relaunches the app.

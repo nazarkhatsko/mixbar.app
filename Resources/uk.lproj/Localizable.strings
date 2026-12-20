@@ -9,7 +9,7 @@
 "menu.about" = "Про MixBar";
 "menu.hide" = "Сховати MixBar";
 "menu.quit" = "Вийти з MixBar";
-"menu.tooltip" = "MixBar — мікшер гучності";
+"menu.tooltip" = "MixBar — звук, мікрофон і камера";
 "menu.settings" = "Налаштування…";
 "menu.closeWindow" = "Закрити вікно";
 

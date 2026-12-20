@@ -28,8 +28,8 @@ cat <<EOF
 
 ✓ MixBar is installed and running — look for the sliders icon in the menu bar.
 
-  Click the icon       — the mixer: a volume slider for every app playing sound
-  Right-click the icon — About, Quit
+  Click the icon       — Sound: volume and output for every app · Microphone · Camera
+  Right-click the icon — About, Settings, Mute Microphone, Quit
 
 The first time you move a slider, macOS asks to allow audio recording: MixBar needs it
 to take over the app's sound. Change it later in System Settings → Privacy & Security

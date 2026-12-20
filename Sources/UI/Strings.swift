@@ -10,7 +10,7 @@ public enum L10n {
         public static var about: String { String(localized: "menu.about", defaultValue: "About MixBar") }
         public static var hide: String { String(localized: "menu.hide", defaultValue: "Hide MixBar") }
         public static var quit: String { String(localized: "menu.quit", defaultValue: "Quit MixBar") }
-        public static var tooltip: String { String(localized: "menu.tooltip", defaultValue: "MixBar — volume mixer") }
+        public static var tooltip: String { String(localized: "menu.tooltip", defaultValue: "MixBar — sound, microphone and camera") }
         public static var settings: String { String(localized: "menu.settings", defaultValue: "Settings…") }
         public static var closeWindow: String { String(localized: "menu.closeWindow", defaultValue: "Close Window") }
     }

@@ -10,7 +10,7 @@
 "menu.about" = "About MixBar";
 "menu.hide" = "Hide MixBar";
 "menu.quit" = "Quit MixBar";
-"menu.tooltip" = "MixBar — volume mixer";
+"menu.tooltip" = "MixBar — sound, microphone and camera";
 "menu.settings" = "Settings…";
 "menu.closeWindow" = "Close Window";
 

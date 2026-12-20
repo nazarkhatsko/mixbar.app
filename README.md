@@ -6,8 +6,8 @@
 
 # MixBar
 
-**A volume slider for every app on your Mac.**<br>
-A tiny menu-bar mixer for macOS. Turn the music down, the call up, mute the browser tab.
+**Sound, microphone and camera — right in your menu bar.**<br>
+A tiny macOS menu-bar app: volume and output for every app, your microphone, and a camera preview.
 
 <br>
 

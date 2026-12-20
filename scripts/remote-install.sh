@@ -62,8 +62,8 @@ cat <<EOF
 
 ✓ MixBar is installed and running — look for the sliders icon in the menu bar.
 
-  Click the icon       — a volume slider for every app playing sound
-  Right-click the icon — About, Quit
+  Click the icon       — Sound: volume and output for every app · Microphone · Camera
+  Right-click the icon — About, Settings, Mute Microphone, Quit
 
 To update, run the same command again. To uninstall:
   rm -rf "$DEST/$APP_NAME.app"
