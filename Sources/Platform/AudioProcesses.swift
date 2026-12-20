@@ -8,6 +8,8 @@ public struct AudioProcess: Equatable, Sendable {
     public let bundleID: String?
     /// Playing sound right now.
     public let isPlaying: Bool
+    /// Recording from an input (the microphone) right now.
+    public var isRecording = false
 }
 
 public enum AudioProcesses {
@@ -20,10 +22,11 @@ public enum AudioProcesses {
                   pid > 0, pid != ownPID else { return nil }
             let bundleID = try? CA.readString(id, kAudioProcessPropertyBundleID)
             let running = (try? CA.read(id, kAudioProcessPropertyIsRunningOutput, initial: UInt32(0))) ?? 0
+            let recording = (try? CA.read(id, kAudioProcessPropertyIsRunningInput, initial: UInt32(0))) ?? 0
             return AudioProcess(
                 id: id, pid: pid,
                 bundleID: bundleID?.isEmpty == true ? nil : bundleID,
-                isPlaying: running != 0)
+                isPlaying: running != 0, isRecording: recording != 0)
         }
     }
 }

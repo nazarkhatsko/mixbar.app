@@ -60,11 +60,11 @@ Core ─────────────┐
 | Module | What's inside |
 |---|---|
 | `Core` | Volume math, per-app settings and the theme (`Preferences`), language names, grouping helper processes under their app. Foundation only, unit-tested |
-| `Platform` | Core Audio: audio processes, the output device, `ProcessTap` (tap → aggregate device → gain → output), app names and icons, the interface language override (`InterfaceLanguage`) |
+| `Platform` | Core Audio: audio processes, output and input devices (`AudioInput`: default microphone, volume, mute), `ProcessTap` (tap → aggregate device → gain → output), app names and icons, the interface language override (`InterfaceLanguage`) |
 | `UI` | Strings (`L10n`), palette, level meter, buttons, environment values |
-| `Features/Mixer` | `MixerModel` (which apps play, taking them over) and the mixer screen |
+| `Features/Mixer` | `MixerModel` (which apps play, taking them over), `MicrophoneModel` (input device, mute, who is listening) and the mixer screen with its Sound and Microphone tabs |
 | `Features/Settings` | The Settings window: theme and app language |
-| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus and the Settings window |
+| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus, the Settings window and the global ⌃⌥M shortcut (`GlobalHotKey`) |
 
 ### The audio path
 

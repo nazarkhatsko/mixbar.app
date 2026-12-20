@@ -11,11 +11,13 @@ final class AppEnvironment {
     let preferences: Preferences
     let interfaceLanguage: InterfaceLanguage
     let mixer: MixerModel
+    let microphone: MicrophoneModel
 
     init(preferences: Preferences, interfaceLanguage: InterfaceLanguage) {
         self.preferences = preferences
         self.interfaceLanguage = interfaceLanguage
         mixer = MixerModel(preferences: preferences)
+        microphone = MicrophoneModel(preferences: preferences)
     }
 
     /// The real app: the user's settings.

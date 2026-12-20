@@ -21,9 +21,8 @@
 "mixer.unmute" = "Unmute";
 "mixer.boosted" = "Boosted above 100%";
 "mixer.route" = "Playing on %@: %@";
-"mixer.route.more" = "Also playing on: %@";
-"mixer.mutedCount" = "Muted: %lld";
-"mixer.boostedCount" = "Boosted above 100%%: %lld";
+"mixer.nowPlaying" = "Playing now";
+"mixer.nothingAudible" = "Nothing is audible right now.";
 "mixer.output.help" = "Output device for this app";
 "mixer.output.followSystem" = "System Output (%@)";
 "mixer.output.disconnected" = "%@ — not connected";
@@ -33,6 +32,7 @@
 "mixer.permissionHint" = "Allow MixBar in System Settings → Privacy & Security → Screen & System Audio Recording.";
 "mixer.openPrivacySettings" = "Open Settings…";
 "mixer.quit" = "Quit";
+"mixer.tab.sound" = "Sound";
 
 /* settings */
 "settings.title" = "Settings";
@@ -46,3 +46,16 @@
 "settings.footer" = "Auto follows your Mac's appearance. By default MixBar uses your Mac's language.";
 "settings.restartNeeded" = "Restart MixBar to switch the language.";
 "settings.restart" = "Restart Now";
+
+/* microphone */
+"mic.title" = "Microphone";
+"mic.device.help" = "The microphone every app records from";
+"mic.noInput" = "No input device";
+"mic.mute" = "Mute Microphone";
+"mic.unmute" = "Unmute Microphone";
+"mic.muted" = "Muted";
+"mic.noVolume" = "This microphone has no volume control.";
+"mic.listeners" = "Listening now";
+"mic.noListeners" = "No app is using the microphone.";
+"mic.shortcut" = "%@ mutes or unmutes the microphone from anywhere.";
+"mic.tooltip.muted" = "MixBar — microphone muted";

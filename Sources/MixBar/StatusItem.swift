@@ -5,7 +5,9 @@ import UI
 /// The menu-bar icon: a click opens the mixer popover, a right-click opens the menu.
 @MainActor
 final class StatusItemController: NSObject {
-    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+    /// Square, so swapping the icon (a muted microphone is wider) never resizes the button and shifts
+    /// the popover anchored to it.
+    private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let popover = NSPopover()
     private let menu: NSMenu
 
@@ -20,10 +22,7 @@ final class StatusItemController: NSObject {
         popover.animates = true
 
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "slider.vertical.3", accessibilityDescription: "MixBar")
-            image?.isTemplate = true
-            button.image = image
-            button.toolTip = L10n.Menu.tooltip
+            updateIcon()
             button.target = self
             button.action = #selector(clicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -35,6 +34,21 @@ final class StatusItemController: NSObject {
     var appearance: NSAppearance? {
         get { popover.appearance }
         set { popover.appearance = newValue }
+    }
+
+    /// Swaps the icon for a crossed-out microphone while the microphone is muted.
+    var microphoneMuted = false {
+        didSet { if microphoneMuted != oldValue { updateIcon() } }
+    }
+
+    private func updateIcon() {
+        guard let button = statusItem.button else { return }
+        let symbol = microphoneMuted ? "mic.slash.fill" : "slider.vertical.3"
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "MixBar")
+        image?.isTemplate = true
+        button.image = image
+        button.imageScaling = .scaleProportionallyDown
+        button.toolTip = microphoneMuted ? L10n.Microphone.tooltipMuted : L10n.Menu.tooltip
     }
 
     func closePopover() {

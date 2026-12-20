@@ -7,9 +7,10 @@ import UI
 
 /// Wires the app together: the menu-bar icon, the menus, the mixer and the Settings window.
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, AppCommands {
     private let app: AppEnvironment
     private var statusItem: StatusItemController?
+    private var microphoneHotKey: GlobalHotKey?
     private lazy var settings = StandardWindowController(title: L10n.Settings.title) { [unowned self] in
         AnyView(SettingsView().environment(app, actions: actions))
     }
@@ -20,15 +21,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make(commands: self)
+        let mixer = MixerView(model: app.mixer, microphone: app.microphone,
+                              microphoneShortcut: GlobalHotKey.microphone.title)
         statusItem = StatusItemController(
-            content: AnyView(MixerView(model: app.mixer).environment(app, actions: actions)),
+            content: AnyView(mixer.environment(app, actions: actions)),
             menu: StatusMenu.make(commands: self))
         followAppearance()
         app.mixer.start()
+        app.microphone.start()
+        followMicrophone()
+        let key = GlobalHotKey.microphone
+        microphoneHotKey = GlobalHotKey(keyCode: key.keyCode, modifiers: key.modifiers) { [weak self] in
+            self?.toggleMicrophone()
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         app.mixer.stop() // give every app its normal sound back
+        app.microphone.stop() // and the microphone
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
@@ -87,10 +97,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
         settings.show()
     }
 
+    @objc func toggleMicrophone() {
+        app.microphone.toggleMute()
+    }
+
+    func validateMenuItem(_ item: NSMenuItem) -> Bool {
+        if item.action == #selector(toggleMicrophone) {
+            item.title = app.microphone.isMuted ? L10n.Microphone.unmute : L10n.Microphone.mute
+            return app.microphone.device != nil
+        }
+        return true
+    }
+
     @objc func openPrivacySettings() {
         statusItem?.closePopover()
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
             NSWorkspace.shared.open(url)
+        }
+    }
+
+    // MARK: Microphone
+
+    /// Shows a muted microphone on the menu-bar icon, so it's visible with the popover closed.
+    private func followMicrophone() {
+        withObservationTracking {
+            statusItem?.microphoneMuted = app.microphone.isMuted
+        } onChange: {
+            Task { @MainActor [weak self] in self?.followMicrophone() }
         }
     }
 

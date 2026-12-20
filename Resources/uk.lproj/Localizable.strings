@@ -20,9 +20,8 @@
 "mixer.unmute" = "Увімкнути звук";
 "mixer.boosted" = "Підсилено понад 100%";
 "mixer.route" = "Грає на %@: %@";
-"mixer.route.more" = "Також грає на: %@";
-"mixer.mutedCount" = "Без звуку: %lld";
-"mixer.boostedCount" = "Підсилено понад 100%%: %lld";
+"mixer.nowPlaying" = "Зараз грає";
+"mixer.nothingAudible" = "Зараз нічого не чути.";
 "mixer.output.help" = "Пристрій виводу для цього застосунку";
 "mixer.output.followSystem" = "Системний вивід (%@)";
 "mixer.output.disconnected" = "%@ — не підключено";
@@ -32,6 +31,7 @@
 "mixer.permissionHint" = "Дозвольте MixBar у Системних параметрах → Приватність і безпека → Запис екрана і системного аудіо.";
 "mixer.openPrivacySettings" = "Відкрити параметри…";
 "mixer.quit" = "Вийти";
+"mixer.tab.sound" = "Звук";
 
 /* settings */
 "settings.title" = "Налаштування";
@@ -45,3 +45,16 @@
 "settings.footer" = "«Авто» повторює тему вашого Mac. Типово MixBar використовує мову вашого Mac.";
 "settings.restartNeeded" = "Перезапустіть MixBar, щоб змінити мову.";
 "settings.restart" = "Перезапустити";
+
+/* microphone */
+"mic.title" = "Мікрофон";
+"mic.device.help" = "Мікрофон, з якого записують усі застосунки";
+"mic.noInput" = "Немає пристрою вводу";
+"mic.mute" = "Вимкнути мікрофон";
+"mic.unmute" = "Увімкнути мікрофон";
+"mic.muted" = "Вимкнено";
+"mic.noVolume" = "Гучність цього мікрофона не регулюється.";
+"mic.listeners" = "Зараз слухають";
+"mic.noListeners" = "Мікрофоном зараз ніхто не користується.";
+"mic.shortcut" = "%@ вимикає та вмикає мікрофон звідусіль.";
+"mic.tooltip.muted" = "MixBar — мікрофон вимкнено";

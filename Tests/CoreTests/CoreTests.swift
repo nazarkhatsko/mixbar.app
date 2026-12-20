@@ -247,5 +247,23 @@ private func scratchDefaults() -> UserDefaults {
         #expect(DeviceKind.of(transport: .bluetooth, name: "JBL Flip 6") == .speaker)
         #expect(DeviceKind.of(transport: .display, name: "LG UltraFine") == .display)
         #expect(DeviceKind.of(transport: .airPlay, name: "Living Room") == .airPlay)
+        #expect(DeviceKind.of(transport: .usb, name: "Blue Yeti") == .speaker) // shown as a microphone among inputs
+    }
+}
+
+// MARK: - Microphone
+
+@Suite @MainActor struct MicrophoneMuteTests {
+    @Test func remembersHowTheMicrophoneWasMuted() {
+        let defaults = scratchDefaults()
+        Preferences(defaults: defaults).microphoneMute = MicrophoneMute(uid: "BuiltInMic", restoreVolume: 0.7)
+        #expect(Preferences(defaults: defaults).microphoneMute == MicrophoneMute(uid: "BuiltInMic", restoreVolume: 0.7))
+    }
+
+    @Test func forgetsItOnceUnmuted() {
+        let defaults = scratchDefaults()
+        Preferences(defaults: defaults).microphoneMute = MicrophoneMute(uid: "BuiltInMic")
+        Preferences(defaults: defaults).microphoneMute = nil
+        #expect(Preferences(defaults: defaults).microphoneMute == nil)
     }
 }

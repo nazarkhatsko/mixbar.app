@@ -40,6 +40,19 @@ public struct OutputChoice: Codable, Equatable, Sendable {
     }
 }
 
+/// How MixBar muted the microphone, so it can give it back: on unmute, on quit, or at the next launch
+/// after a crash.
+public struct MicrophoneMute: Codable, Equatable, Sendable {
+    public var uid: String
+    /// The volume to put back when the device has no mute of its own and was turned down to 0 instead.
+    public var restoreVolume: Float?
+
+    public init(uid: String, restoreVolume: Float? = nil) {
+        self.uid = uid
+        self.restoreVolume = restoreVolume
+    }
+}
+
 /// The app's color theme.
 public enum Appearance: String, CaseIterable, Identifiable, Sendable {
     case system, light, dark
@@ -53,6 +66,7 @@ public final class Preferences {
     private enum Key {
         static let apps = "apps"
         static let appearance = "appearance"
+        static let microphoneMute = "microphoneMute"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -63,11 +77,18 @@ public final class Preferences {
     /// Light, dark or following the Mac.
     public var appearance: Appearance { didSet { defaults.set(appearance.rawValue, forKey: Key.appearance) } }
 
+    /// Set while MixBar keeps the microphone muted.
+    public var microphoneMute: MicrophoneMute? {
+        didSet { defaults.set(microphoneMute.flatMap { try? JSONEncoder().encode($0) }, forKey: Key.microphoneMute) }
+    }
+
     public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         apps = defaults.data(forKey: Key.apps)
             .flatMap { try? JSONDecoder().decode([String: AppSettings].self, from: $0) } ?? [:]
         appearance = defaults.string(forKey: Key.appearance).flatMap(Appearance.init(rawValue:)) ?? .system
+        microphoneMute = defaults.data(forKey: Key.microphoneMute)
+            .flatMap { try? JSONDecoder().decode(MicrophoneMute.self, from: $0) }
     }
 
     public func settings(for app: String) -> AppSettings {

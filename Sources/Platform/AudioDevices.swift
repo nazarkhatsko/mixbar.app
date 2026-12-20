@@ -44,7 +44,7 @@ public enum AudioDevices {
                             kind: DeviceKind.of(transport: Self.transport(transport), name: name))
     }
 
-    private static func transport(_ type: UInt32) -> DeviceKind.Transport {
+    static func transport(_ type: UInt32) -> DeviceKind.Transport {
         switch type {
         case kAudioDeviceTransportTypeBuiltIn: .builtIn
         case kAudioDeviceTransportTypeBluetooth, kAudioDeviceTransportTypeBluetoothLE: .bluetooth

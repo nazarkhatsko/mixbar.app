@@ -126,11 +126,6 @@ public final class MixerModel {
             }
     }
 
-    public var mutedCount: Int { channels.filter { settings(of: $0).muted }.count }
-    public var boostedCount: Int {
-        channels.filter { let s = settings(of: $0); return !s.muted && s.volume > Volume.unity + 0.001 }.count
-    }
-
     // MARK: Taps
 
     /// Pushes the channel's gain and device to its taps. Taps are created once the app leaves 100%

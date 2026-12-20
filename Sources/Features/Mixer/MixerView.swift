@@ -2,37 +2,33 @@ import SwiftUI
 import Core
 import UI
 
-/// The popover under the menu-bar icon: a slider and an output device for every app playing sound.
+/// The popover under the menu-bar icon: a tab with a slider and an output device for every app playing
+/// sound, and a tab for the microphone.
 public struct MixerView: View {
     public static let width: CGFloat = 340
 
     let model: MixerModel
+    let microphone: MicrophoneModel
+    let microphoneShortcut: String
+    @State private var tab = MixerTab.sound
     @Environment(\.appActions) private var actions
 
-    public init(model: MixerModel) {
+    public init(model: MixerModel, microphone: MicrophoneModel, microphoneShortcut: String) {
         self.model = model
+        self.microphone = microphone
+        self.microphoneShortcut = microphoneShortcut
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            MixerHeader(model: model)
+            MixerHeader(tab: $tab)
                 .padding(.horizontal, 14)
-                .padding(.vertical, 12)
+            .padding(.vertical, 12)
             Divider()
 
-            if model.channels.isEmpty {
-                empty
-            } else {
-                VStack(spacing: 14) {
-                    ForEach(model.channels) { channel in
-                        ChannelRow(channel: channel, model: model)
-                    }
-                }
-                .padding(14)
-            }
-
-            if let app = model.failedApp {
-                failure(app)
+            switch tab {
+            case .sound: sound
+            case .microphone: MicrophoneView(model: microphone, shortcut: microphoneShortcut)
             }
 
             Divider()
@@ -41,6 +37,31 @@ public struct MixerView: View {
                 .padding(.vertical, 8)
         }
         .frame(width: Self.width)
+    }
+
+    @ViewBuilder
+    private var sound: some View {
+        if model.channels.isEmpty {
+            empty
+        } else {
+            VStack(spacing: 14) {
+                ForEach(model.channels) { channel in
+                    ChannelRow(channel: channel, model: model)
+                }
+            }
+            .padding(14)
+        }
+
+        if let app = model.failedApp {
+            failure(app)
+        }
+
+        if !model.channels.isEmpty {
+            Divider()
+                .padding(.horizontal, 14)
+            NowPlayingView(model: model)
+                .padding(14)
+        }
     }
 
     private var empty: some View {
@@ -81,8 +102,11 @@ public struct MixerView: View {
     private var footer: some View {
         HStack(spacing: 6) {
             Button { actions.showAbout() } label: {
+                // Icon only, so Settings and Quit fit in every language.
                 Label(L10n.Menu.about, systemImage: "info.circle")
+                    .labelStyle(.iconOnly)
             }
+            .help(L10n.Menu.about)
             Spacer()
             Button { actions.openSettings() } label: {
                 Label(L10n.Menu.settings, systemImage: "gearshape")

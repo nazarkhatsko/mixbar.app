@@ -56,14 +56,9 @@ public enum L10n {
         public static func route(device: String, apps: String) -> String {
             String(localized: "mixer.route", defaultValue: "Playing on \(device): \(apps)")
         }
-        public static func moreRoutes(_ devices: String) -> String {
-            String(localized: "mixer.route.more", defaultValue: "Also playing on: \(devices)")
-        }
-        public static func mutedCount(_ count: Int) -> String {
-            String(localized: "mixer.mutedCount", defaultValue: "Muted: \(count)")
-        }
-        public static func boostedCount(_ count: Int) -> String {
-            String(localized: "mixer.boostedCount", defaultValue: "Boosted above 100%: \(count)")
+        public static var nowPlaying: String { String(localized: "mixer.nowPlaying", defaultValue: "Playing now") }
+        public static var nothingAudible: String {
+            String(localized: "mixer.nothingAudible", defaultValue: "Nothing is audible right now.")
         }
         public static var outputHelp: String { String(localized: "mixer.output.help", defaultValue: "Output device for this app") }
         public static func followSystem(_ device: String) -> String {
@@ -85,5 +80,30 @@ public enum L10n {
             String(localized: "mixer.openPrivacySettings", defaultValue: "Open Settings…")
         }
         public static var quit: String { String(localized: "mixer.quit", defaultValue: "Quit") }
+        public static var tabSound: String { String(localized: "mixer.tab.sound", defaultValue: "Sound") }
+    }
+
+    public enum Microphone {
+        public static var title: String { String(localized: "mic.title", defaultValue: "Microphone") }
+        public static var deviceHelp: String {
+            String(localized: "mic.device.help", defaultValue: "The microphone every app records from")
+        }
+        public static var noInput: String { String(localized: "mic.noInput", defaultValue: "No input device") }
+        public static var mute: String { String(localized: "mic.mute", defaultValue: "Mute Microphone") }
+        public static var unmute: String { String(localized: "mic.unmute", defaultValue: "Unmute Microphone") }
+        public static var muted: String { String(localized: "mic.muted", defaultValue: "Muted") }
+        public static var noVolume: String {
+            String(localized: "mic.noVolume", defaultValue: "This microphone has no volume control.")
+        }
+        public static var listeners: String { String(localized: "mic.listeners", defaultValue: "Listening now") }
+        public static var noListeners: String {
+            String(localized: "mic.noListeners", defaultValue: "No app is using the microphone.")
+        }
+        public static func shortcut(_ keys: String) -> String {
+            String(localized: "mic.shortcut", defaultValue: "\(keys) mutes or unmutes the microphone from anywhere.")
+        }
+        public static var tooltipMuted: String {
+            String(localized: "mic.tooltip.muted", defaultValue: "MixBar — microphone muted")
+        }
     }
 }
