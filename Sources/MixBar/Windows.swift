@@ -16,6 +16,11 @@ final class StandardWindowController: NSObject, NSWindowDelegate {
 
     var isVisible: Bool { window?.isVisible ?? false }
 
+    /// The theme from Settings; nil follows the system.
+    var appearance: NSAppearance? {
+        didSet { window?.appearance = appearance }
+    }
+
     func show() {
         let window = self.window ?? makeWindow()
         if !window.isVisible {
@@ -41,6 +46,7 @@ final class StandardWindowController: NSObject, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.contentViewController = NSHostingController(rootView: content())
         window.delegate = self
+        window.appearance = appearance
         // Come to the Space in use instead of switching the user back to the one it was first opened on.
         window.collectionBehavior = [.moveToActiveSpace]
         self.window = window

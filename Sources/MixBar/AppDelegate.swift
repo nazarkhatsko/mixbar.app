@@ -19,11 +19,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        followAppearance()
         NSApp.mainMenu = MainMenu.make(commands: self)
         statusItem = StatusItemController(
             content: AnyView(MixerView(model: app.mixer).environment(app, actions: actions)),
             menu: StatusMenu.make(commands: self))
+        followAppearance()
         app.mixer.start()
     }
 
@@ -63,10 +63,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
 
     // MARK: Appearance
 
-    /// Applies the theme from Settings now and whenever it changes (the popover and every window follow `NSApp`).
+    /// Applies the theme from Settings to the popover and the Settings window, now and whenever it changes.
+    /// Not to `NSApp`: that would also recolor the menu-bar icon, which must match the menu bar instead.
     private func followAppearance() {
         withObservationTracking {
-            NSApp.appearance = app.preferences.appearance.nsAppearance
+            let appearance = app.preferences.appearance.nsAppearance
+            statusItem?.appearance = appearance
+            settings.appearance = appearance
         } onChange: {
             Task { @MainActor [weak self] in self?.followAppearance() }
         }

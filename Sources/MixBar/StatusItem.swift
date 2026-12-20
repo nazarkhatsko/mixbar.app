@@ -30,6 +30,13 @@ final class StatusItemController: NSObject {
         }
     }
 
+    /// The theme from Settings for the popover; nil follows the system. The icon itself keeps following the
+    /// menu bar, which is why the theme is not set on `NSApp`.
+    var appearance: NSAppearance? {
+        get { popover.appearance }
+        set { popover.appearance = newValue }
+    }
+
     func closePopover() {
         popover.performClose(nil)
     }
