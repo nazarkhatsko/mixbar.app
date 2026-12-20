@@ -18,11 +18,18 @@ struct MixerHeader: View {
                 Text("MixBar")
                     .font(.system(size: 13, weight: .semibold))
                 Spacer()
-                let audible = model.audibleChannels
-                AudioBars(level: audible.map(\.level).max() ?? 0, isPlaying: !audible.isEmpty)
+                AudioBars(signal)
             }
             chips
         }
+    }
+
+    /// Real sound moves the bars; an open but unmeasured stream only holds them up.
+    private var signal: AudioBars.Signal {
+        let audible = model.audibleChannels
+        let loudest = audible.filter(\.isMeasured).map(\.level).max() ?? 0
+        if loudest > 0.005 { return .level(loudest) }
+        return audible.contains { !$0.isMeasured } ? .unknown : .silent
     }
 
     private var chips: some View {

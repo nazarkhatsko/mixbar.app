@@ -6,7 +6,7 @@
 
 Click the sliders icon in the menu bar. You see every app that is playing sound, or has played since MixBar started:
 
-- **Bars in the header:** move while anything is audible and settle into dots when all is quiet. They follow the loudest app MixBar controls; other apps aren't measured, so for them the bars just keep a calm rhythm.
+- **Bars in the header:** dance with the loudest app MixBar controls and settle into dots when it goes quiet. Other apps aren't measured: macOS only says their audio stream is open, which many apps keep open while paused, so for them the bars stand still at half height. An app measured silent for 2 seconds shows as *paused* and leaves the device chips.
 - **Chips under the title:** where the sound goes. One chip per device with the icons of the apps playing on it (hover for the full list), the system output when nothing plays, and counters for muted (red) and boosted (amber) apps.
 - **Slider:** 0% is silent, 100% is unchanged, up to 150% boosts a quiet app. The percentage turns amber above 100%.
 - **Meter:** how loud the app is right now. It shows once MixBar controls the app's sound.

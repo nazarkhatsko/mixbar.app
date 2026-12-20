@@ -15,6 +15,11 @@ public struct Channel: Identifiable {
     public var isPlaying: Bool
     /// 0…1, only while MixBar controls the app's sound.
     public var level: Float = 0
+    /// MixBar controls the app's sound, so `level` is real.
+    public var isMeasured = false
+    /// Measured and quiet for a while. macOS reports an app as playing while its audio stream is open,
+    /// which many apps keep open when paused (Spotify, browsers); only a measured app can be known silent.
+    public var isSilent = false
 }
 
 /// A device and the audible apps playing on it, for the mixer header.
@@ -43,6 +48,10 @@ public final class MixerModel {
     @ObservationIgnored private var identities: [pid_t: AppIdentity?] = [:]
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var tick = 0
+    /// Timer ticks since each measured channel was last heard.
+    @ObservationIgnored private var quietTicks: [String: Int] = [:]
+    /// How long a measured app stays quiet before it counts as silent: 2 s at 20 Hz.
+    private static let silenceTicks = 40
 
     public init(preferences: Preferences) {
         self.preferences = preferences
@@ -102,9 +111,9 @@ public final class MixerModel {
 
     // MARK: Summary
 
-    /// Apps that play and aren't muted.
+    /// Apps that play, aren't muted and aren't measured silent.
     public var audibleChannels: [Channel] {
-        channels.filter { $0.isPlaying && !settings(of: $0).muted }
+        channels.filter { $0.isPlaying && !$0.isSilent && !settings(of: $0).muted }
     }
 
     /// Where the audible apps play, system output first.
@@ -161,10 +170,20 @@ public final class MixerModel {
 
     private func updateLevels() {
         for index in channels.indices {
-            let peak = channels[index].processIDs.compactMap { taps[$0]?.takePeak() }.max() ?? 0
-            let level = max(peak, channels[index].level * 0.85)
+            let channel = channels[index]
+            let peaks = channel.processIDs.compactMap { taps[$0]?.takePeak() }
+            let measured = !peaks.isEmpty
+            let peak = peaks.max() ?? 0
+            let level = max(peak, channel.level * 0.85)
             let shown = level < 0.005 ? 0 : level
-            if shown != channels[index].level { channels[index].level = shown }
+
+            let quiet = measured && peak < 0.001 ? (quietTicks[channel.id] ?? 0) + 1 : 0
+            quietTicks[channel.id] = quiet
+            let silent = quiet >= Self.silenceTicks
+
+            if shown != channel.level { channels[index].level = shown }
+            if measured != channel.isMeasured { channels[index].isMeasured = measured }
+            if silent != channel.isSilent { channels[index].isSilent = silent }
         }
     }
 
@@ -197,9 +216,11 @@ public final class MixerModel {
                 let previous = channels.first { $0.id == identity.key }
                 byKey[identity.key] = Channel(
                     id: identity.key, name: identity.name, icon: identity.icon,
-                    processIDs: [process.id], isPlaying: process.isPlaying, level: previous?.level ?? 0)
+                    processIDs: [process.id], isPlaying: process.isPlaying, level: previous?.level ?? 0,
+                    isMeasured: previous?.isMeasured ?? false, isSilent: previous?.isSilent ?? false)
             }
         }
+        quietTicks = quietTicks.filter { byKey[$0.key] != nil }
         channels = byKey.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
         channels.forEach(apply) // new processes of a turned-down app, remembered volumes
     }

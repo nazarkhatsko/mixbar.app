@@ -40,33 +40,45 @@ public struct LevelMeter: View {
     }
 }
 
-/// A small equalizer for the mixer header: bars that dance while something plays.
-///
-/// `level` is the loudest measured app (0…1). Only apps MixBar has taken over are measured, so while
-/// something plays without a measurement the bars move with a calm motion of their own. At rest they
-/// settle into dots.
+/// A small equalizer for the mixer header: bars that dance only while sound is actually heard.
 public struct AudioBars: View {
-    var level: Float
-    var isPlaying: Bool
+    public enum Signal: Equatable {
+        /// Nothing plays, or every measured app is quiet: the bars rest as dots.
+        case silent
+        /// An app has its audio stream open but isn't measured (MixBar doesn't control its sound), so
+        /// whether it's really making sound is unknown: the bars stand still at half height.
+        case unknown
+        /// The loudest measured app, 0…1: the bars dance with it.
+        case level(Float)
+    }
+
+    var signal: Signal
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    public init(level: Float, isPlaying: Bool) {
-        self.level = level
-        self.isPlaying = isPlaying
+    public init(_ signal: Signal) {
+        self.signal = signal
+    }
+
+    private var isDancing: Bool {
+        if case .level = signal { return !reduceMotion }
+        return false
     }
 
     /// How high the bars reach: 0 at rest.
     private var amplitude: Double {
-        guard isPlaying else { return 0 }
-        return level > 0.01 ? 0.35 + 0.65 * Double(min(level, 1)) : 0.45
+        switch signal {
+        case .silent: 0
+        case .unknown: 0.4
+        case .level(let level): 0.3 + 0.7 * Double(min(max(level, 0), 1))
+        }
     }
 
     public var body: some View {
-        TimelineView(.animation(paused: reduceMotion || !isPlaying)) { timeline in
-            Bars(time: reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate, amplitude: amplitude)
+        TimelineView(.animation(paused: !isDancing)) { timeline in
+            Bars(time: isDancing ? timeline.date.timeIntervalSinceReferenceDate : 0, amplitude: amplitude)
         }
         .frame(width: Bars.width, height: Bars.height)
-        .animation(.easeOut(duration: 0.35), value: amplitude)
+        .animation(.easeOut(duration: 0.3), value: amplitude)
         .accessibilityHidden(true)
     }
 

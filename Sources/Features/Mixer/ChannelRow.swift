@@ -13,14 +13,14 @@ struct ChannelRow: View {
             Image(nsImage: channel.icon)
                 .resizable()
                 .frame(width: 26, height: 26)
-                .opacity(channel.isPlaying ? 1 : 0.5)
+                .opacity(channel.isPlaying && !channel.isSilent ? 1 : 0.5)
 
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Text(channel.name)
                         .font(.system(size: 12, weight: .medium))
                         .lineLimit(1)
-                    if !channel.isPlaying {
+                    if !channel.isPlaying || channel.isSilent {
                         Text(L10n.Mixer.paused)
                             .font(.system(size: 10))
                             .foregroundStyle(.tertiary)
