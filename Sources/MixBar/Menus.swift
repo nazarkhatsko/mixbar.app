@@ -18,11 +18,8 @@ enum StatusMenu {
         menu.addItem(command(L10n.Menu.about, #selector(AppCommands.showAbout), key: "", target: commands))
         menu.addItem(command(L10n.Menu.settings, #selector(AppCommands.openSettings), key: ",", target: commands))
         menu.addItem(.separator())
-        // Titled Mute or Unmute when the menu opens (see AppDelegate.validateMenuItem); the shortcut is global.
-        let microphone = command(L10n.Microphone.mute, #selector(AppCommands.toggleMicrophone),
-                                 key: GlobalHotKey.microphone.menuKey, target: commands)
-        microphone.keyEquivalentModifierMask = GlobalHotKey.microphone.menuModifiers
-        menu.addItem(microphone)
+        // Titled Mute or Unmute when the menu opens (see AppDelegate.validateMenuItem).
+        menu.addItem(command(L10n.Microphone.mute, #selector(AppCommands.toggleMicrophone), key: "", target: commands))
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: L10n.Menu.quit, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         return menu

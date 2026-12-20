@@ -99,9 +99,6 @@ public enum L10n {
         public static var noListeners: String {
             String(localized: "mic.noListeners", defaultValue: "No app is using the microphone.")
         }
-        public static func shortcut(_ keys: String) -> String {
-            String(localized: "mic.shortcut", defaultValue: "\(keys) mutes or unmutes the microphone from anywhere.")
-        }
         public static var tooltipMuted: String {
             String(localized: "mic.tooltip.muted", defaultValue: "MixBar — microphone muted")
         }

@@ -57,5 +57,4 @@
 "mic.noVolume" = "This microphone has no volume control.";
 "mic.listeners" = "Listening now";
 "mic.noListeners" = "No app is using the microphone.";
-"mic.shortcut" = "%@ mutes or unmutes the microphone from anywhere.";
 "mic.tooltip.muted" = "MixBar — microphone muted";

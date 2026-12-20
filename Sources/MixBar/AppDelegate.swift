@@ -10,7 +10,6 @@ import UI
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, AppCommands {
     private let app: AppEnvironment
     private var statusItem: StatusItemController?
-    private var microphoneHotKey: GlobalHotKey?
     private lazy var settings = StandardWindowController(title: L10n.Settings.title) { [unowned self] in
         AnyView(SettingsView().environment(app, actions: actions))
     }
@@ -21,8 +20,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.mainMenu = MainMenu.make(commands: self)
-        let mixer = MixerView(model: app.mixer, microphone: app.microphone,
-                              microphoneShortcut: GlobalHotKey.microphone.title)
+        let mixer = MixerView(model: app.mixer, microphone: app.microphone)
         statusItem = StatusItemController(
             content: AnyView(mixer.environment(app, actions: actions)),
             menu: StatusMenu.make(commands: self))
@@ -30,10 +28,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation, 
         app.mixer.start()
         app.microphone.start()
         followMicrophone()
-        let key = GlobalHotKey.microphone
-        microphoneHotKey = GlobalHotKey(keyCode: key.keyCode, modifiers: key.modifiers) { [weak self] in
-            self?.toggleMicrophone()
-        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

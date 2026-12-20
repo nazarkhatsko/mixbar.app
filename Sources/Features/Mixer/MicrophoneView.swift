@@ -6,18 +6,12 @@ import UI
 /// The microphone tab: the input device, its volume and mute, and the apps listening right now.
 struct MicrophoneView: View {
     let model: MicrophoneModel
-    /// The global shortcut, e.g. "⌃⌥M".
-    let shortcut: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             control
             Divider()
             listeners
-            Text(L10n.Microphone.shortcut(shortcut))
-                .font(.system(size: 10))
-                .foregroundStyle(.tertiary)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(14)
     }

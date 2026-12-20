@@ -9,14 +9,12 @@ public struct MixerView: View {
 
     let model: MixerModel
     let microphone: MicrophoneModel
-    let microphoneShortcut: String
     @State private var tab = MixerTab.sound
     @Environment(\.appActions) private var actions
 
-    public init(model: MixerModel, microphone: MicrophoneModel, microphoneShortcut: String) {
+    public init(model: MixerModel, microphone: MicrophoneModel) {
         self.model = model
         self.microphone = microphone
-        self.microphoneShortcut = microphoneShortcut
     }
 
     public var body: some View {
@@ -28,7 +26,7 @@ public struct MixerView: View {
 
             switch tab {
             case .sound: sound
-            case .microphone: MicrophoneView(model: microphone, shortcut: microphoneShortcut)
+            case .microphone: MicrophoneView(model: microphone)
             }
 
             Divider()

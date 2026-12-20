@@ -20,7 +20,7 @@ Switch the mixer to the *Microphone* tab. Unlike sound, the microphone is one se
 
 - **Device** (the chip under *Microphone*): the microphone every app records from — built in, a headset, AirPods, a USB microphone.
 - **Slider:** the microphone's input volume. Some USB microphones have none; then the slider is hidden.
-- **Microphone button** or **⌃⌥M** from any app: mute or unmute the microphone for every app. While it's muted, the menu-bar icon turns into a crossed-out microphone. MixBar uses the device's own mute, or turns its volume down to 0 and puts it back. Quitting MixBar always gives the microphone back.
+- **Microphone button** (or *Mute Microphone* in the right-click menu): mute or unmute the microphone for every app. While it's muted, the menu-bar icon turns into a crossed-out microphone. MixBar uses the device's own mute, or turns its volume down to 0 and puts it back. Quitting MixBar always gives the microphone back.
 - **Listening now:** the apps recording from the microphone right now, such as Zoom or a browser tab in a call.
 
 ## Settings

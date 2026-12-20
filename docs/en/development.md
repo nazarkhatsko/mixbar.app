@@ -64,7 +64,7 @@ Core ─────────────┐
 | `UI` | Strings (`L10n`), palette, level meter, buttons, environment values |
 | `Features/Mixer` | `MixerModel` (which apps play, taking them over), `MicrophoneModel` (input device, mute, who is listening) and the mixer screen with its Sound and Microphone tabs |
 | `Features/Settings` | The Settings window: theme and app language |
-| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus, the Settings window and the global ⌃⌥M shortcut (`GlobalHotKey`) |
+| `MixBar` | `main.swift`, `AppDelegate`, the composition root (`AppEnvironment`), the menu-bar icon, menus and the Settings window |
 
 ### The audio path
 
