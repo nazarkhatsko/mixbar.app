@@ -57,6 +57,36 @@ public struct IconButtonStyle: ButtonStyle {
     }
 }
 
+/// A pill button for the mixer footer: a tinted capsule that lights up under the pointer.
+public struct FooterButtonStyle: ButtonStyle {
+    public init() {}
+
+    public func makeBody(configuration: Configuration) -> some View {
+        FooterButton(configuration: configuration)
+    }
+
+    private struct FooterButton: View {
+        let configuration: Configuration
+        @State private var hovering = false
+
+        var body: some View {
+            configuration.label
+                .font(.system(size: 11, weight: .medium))
+                .labelStyle(.titleAndIcon)
+                .foregroundStyle(hovering ? .primary : .secondary)
+                .padding(.horizontal, 10)
+                .frame(height: 24)
+                .background(
+                    Capsule().fill(.primary.opacity(configuration.isPressed ? 0.16 : hovering ? 0.11 : 0.06)))
+                .overlay(Capsule().strokeBorder(.primary.opacity(0.08)))
+                .contentShape(Capsule())
+                .scaleEffect(configuration.isPressed ? 0.96 : 1)
+                .onHover { hovering = $0 }
+                .animation(.easeOut(duration: 0.12), value: hovering)
+        }
+    }
+}
+
 /// A gradient tile with a symbol (matches the app icon).
 public struct IconTile: View {
     var symbol: String

@@ -94,16 +94,20 @@ public struct MixerView: View {
     }
 
     private var footer: some View {
-        HStack {
-            Button(L10n.Menu.about) { actions.showAbout() }
+        HStack(spacing: 6) {
+            Button { actions.showAbout() } label: {
+                Label(L10n.Menu.about, systemImage: "info.circle")
+            }
             Spacer()
-            Button(L10n.Menu.settings) { actions.openSettings() }
-                .keyboardShortcut(",")
-            Button(L10n.Mixer.quit) { actions.quit() }
-                .keyboardShortcut("q")
+            Button { actions.openSettings() } label: {
+                Label(L10n.Menu.settings, systemImage: "gearshape")
+            }
+            .keyboardShortcut(",")
+            Button { actions.quit() } label: {
+                Label(L10n.Mixer.quit, systemImage: "power")
+            }
+            .keyboardShortcut("q")
         }
-        .buttonStyle(.borderless)
-        .font(.system(size: 11))
-        .foregroundStyle(.secondary)
+        .buttonStyle(FooterButtonStyle())
     }
 }
