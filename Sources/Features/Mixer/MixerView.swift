@@ -26,11 +26,15 @@ public struct MixerView: View {
             .padding(.vertical, 12)
             Divider()
 
-            switch tab {
-            case .sound: sound
-            case .microphone: MicrophoneView(model: microphone)
-            case .camera: CameraView(model: camera)
+            // The header stays put: the tab below fades in and the popover grows or shrinks under it.
+            ZStack(alignment: .top) {
+                switch tab {
+                case .sound: VStack(alignment: .leading, spacing: 0) { sound }.transition(.tab)
+                case .microphone: MicrophoneView(model: microphone).transition(.tab)
+                case .camera: CameraView(model: camera).transition(.tab)
+                }
             }
+            .clipped()
 
             Divider()
             footer
@@ -119,5 +123,13 @@ public struct MixerView: View {
             .keyboardShortcut("q")
         }
         .buttonStyle(FooterButtonStyle())
+    }
+}
+
+private extension AnyTransition {
+    /// The new tab fades in with its own animation, while its height changes at once: the popover animates
+    /// to that height by itself, its top (and the header) staying put.
+    static var tab: AnyTransition {
+        .asymmetric(insertion: .opacity.animation(.easeOut(duration: 0.2)), removal: .identity)
     }
 }

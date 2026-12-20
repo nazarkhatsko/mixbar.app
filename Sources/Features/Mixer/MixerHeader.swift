@@ -18,31 +18,11 @@ struct MixerHeader: View {
                 .fixedSize()
             Spacer()
             // Icons, so three tabs fit next to the wordmark in every language; the names are their labels.
-            Picker(selection: $tab) {
-                tabIcon("speaker.wave.2.fill", L10n.Mixer.tabSound).tag(MixerTab.sound)
-                tabIcon("mic.fill", L10n.Microphone.title).tag(MixerTab.microphone)
-                tabIcon("video.fill", L10n.Camera.title).tag(MixerTab.camera)
-            } label: {
-                EmptyView()
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-            .help(title(of: tab))
-        }
-    }
-
-    private func tabIcon(_ symbol: String, _ title: String) -> some View {
-        Image(systemName: symbol)
-            .accessibilityLabel(title)
-            .frame(width: 36)
-    }
-
-    private func title(of tab: MixerTab) -> String {
-        switch tab {
-        case .sound: L10n.Mixer.tabSound
-        case .microphone: L10n.Microphone.title
-        case .camera: L10n.Camera.title
+            CapsulePicker(selection: $tab, items: [
+                .init(MixerTab.sound, symbol: "speaker.wave.2.fill", title: L10n.Mixer.tabSound),
+                .init(MixerTab.microphone, symbol: "mic.fill", title: L10n.Microphone.title),
+                .init(MixerTab.camera, symbol: "video.fill", title: L10n.Camera.title),
+            ])
         }
     }
 }

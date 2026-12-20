@@ -15,11 +15,13 @@ final class StatusItemController: NSObject {
         self.menu = menu
         super.init()
 
-        let host = NSHostingController(rootView: content)
+        // Pinned to the top: while the popover and the content change height a frame apart, the header
+        // stays where it is and only what's below it moves.
+        let host = NSHostingController(rootView: content.frame(maxHeight: .infinity, alignment: .top))
         host.sizingOptions = .preferredContentSize // the popover follows the number of apps
         popover.contentViewController = host
         popover.behavior = .transient
-        popover.animates = true
+        popover.animates = true // the popover itself animates a new height, its top fixed under the icon
 
         if let button = statusItem.button {
             updateIcon()

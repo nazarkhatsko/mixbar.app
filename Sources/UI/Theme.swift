@@ -201,3 +201,119 @@ extension Appearance {
         }
     }
 }
+
+/// A capsule switch with round, icon-only segments and a round thumb that slides to the selected one,
+/// in the style of macOS 26's Liquid Glass. Real glass when built with the macOS 26 SDK and running there;
+/// a translucent capsule otherwise.
+public struct CapsulePicker<Value: Hashable>: View {
+    public struct Item {
+        let value: Value
+        let symbol: String
+        let title: String
+
+        public init(_ value: Value, symbol: String, title: String) {
+            self.value = value
+            self.symbol = symbol
+            self.title = title
+        }
+    }
+
+    @Binding var selection: Value
+    let items: [Item]
+
+    private static var size: CGFloat { 28 }
+    private static var spacing: CGFloat { 2 }
+    private static var animation: Animation { .smooth(duration: 0.3) }
+
+    public init(selection: Binding<Value>, items: [Item]) {
+        _selection = selection
+        self.items = items
+    }
+
+    public var body: some View {
+        HStack(spacing: Self.spacing) {
+            ForEach(items, id: \.value) { item in
+                segment(item)
+            }
+        }
+        // One thumb that slides under the icons, rather than one per segment appearing and vanishing.
+        .background(alignment: .leading) {
+            GlassThumb()
+                .frame(width: Self.size, height: Self.size)
+                .offset(x: CGFloat(selectedIndex) * (Self.size + Self.spacing))
+                // Only the thumb animates: the selection itself changes at once, so what it switches
+                // (the tab below) isn't pulled into this animation.
+                .animation(Self.animation, value: selectedIndex)
+        }
+        .padding(3)
+        .modifier(GlassCapsule())
+    }
+
+    private var selectedIndex: Int {
+        items.firstIndex { $0.value == selection } ?? 0
+    }
+
+    private func segment(_ item: Item) -> some View {
+        let selected = item.value == selection
+        return Button {
+            guard !selected else { return }
+            selection = item.value
+        } label: {
+            Image(systemName: item.symbol)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(selected ? AnyShapeStyle(Palette.blue) : AnyShapeStyle(.secondary))
+                .frame(width: Self.size, height: Self.size)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .help(item.title)
+        .accessibilityLabel(item.title)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
+
+/// The track: Liquid Glass on macOS 26, a thin translucent capsule before.
+private struct GlassCapsule: ViewModifier {
+    func body(content: Content) -> some View {
+        #if compiler(>=6.2) // Xcode 26: the macOS 26 SDK has glassEffect
+        if #available(macOS 26, *) {
+            content.glassEffect(.regular, in: .capsule)
+        } else {
+            fallback(content)
+        }
+        #else
+        fallback(content)
+        #endif
+    }
+
+    private func fallback(_ content: Content) -> some View {
+        content
+            .background(Capsule().fill(.ultraThinMaterial))
+            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.1)))
+    }
+}
+
+/// The round highlight under the selected segment.
+private struct GlassThumb: View {
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        #if compiler(>=6.2)
+        if #available(macOS 26, *) {
+            Circle()
+                .fill(Palette.blue.opacity(scheme == .dark ? 0.22 : 0.12))
+                .glassEffect(.regular.interactive(), in: .circle)
+        } else {
+            fallback
+        }
+        #else
+        fallback
+        #endif
+    }
+
+    private var fallback: some View {
+        Circle()
+            .fill(scheme == .dark ? Color.white.opacity(0.16) : Color.white)
+            .shadow(color: .black.opacity(scheme == .dark ? 0.3 : 0.12), radius: 3, y: 1)
+    }
+}
