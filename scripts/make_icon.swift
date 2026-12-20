@@ -27,116 +27,50 @@ func render(_ px: Int) -> Data {
 
     // Drop shadow under the icon
     ctx.saveGState()
-    ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.012), blur: s * 0.035, color: color(0.15, 0.0, 0.3, 0.5).cgColor)
-    color(0.10, 0.03, 0.22).setFill()
+    ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.012), blur: s * 0.035, color: color(0.02, 0.15, 0.3, 0.45).cgColor)
+    color(0.10, 0.60, 0.80).setFill()
     shape.fill()
     ctx.restoreGState()
 
+    // Main gradient: teal → blue (top-left to bottom-right)
+    let gradient = NSGradient(colors: [color(0.12, 0.76, 0.82), color(0.14, 0.58, 0.92), color(0.22, 0.42, 0.98)])!
+    gradient.draw(in: shape, angle: -45)
+
+    // Glossy highlight at the top
     ctx.saveGState()
     shape.addClip()
-
-    // Night sky: deep indigo → purple → magenta haze at the horizon
-    NSGradient(colors: [color(0.05, 0.01, 0.13), color(0.17, 0.06, 0.32), color(0.42, 0.08, 0.40)])!.draw(in: shape, angle: -90)
-
-    // Striped sun on the horizon
-    let horizon = body.minY + body.height * 0.36
-    let sunRadius = body.width * 0.30
-    let sunRect = NSRect(x: body.midX - sunRadius, y: horizon - sunRadius * 0.15, width: sunRadius * 2, height: sunRadius * 2)
-    ctx.saveGState()
-    ctx.setShadow(offset: .zero, blur: s * 0.06, color: color(1, 0.2, 0.6, 0.9).cgColor)
-    let sun = NSBezierPath(ovalIn: sunRect)
-    color(1, 0.4, 0.5).setFill()
-    sun.fill()
-    ctx.restoreGState()
-    ctx.saveGState()
-    sun.addClip()
-    NSGradient(colors: [color(1.00, 0.18, 0.59), color(1.00, 0.54, 0.00), color(1.00, 0.85, 0.15)])!.draw(in: sunRect, angle: 90)
-    // Gaps across the lower half, widening downward
-    var y = sunRect.midY
-    var gap = s * 0.004
-    color(0.30, 0.07, 0.36).setFill()
-    while y > sunRect.minY {
-        NSBezierPath(rect: NSRect(x: sunRect.minX, y: y - gap, width: sunRect.width, height: gap)).fill()
-        y -= gap + s * 0.022
-        gap += s * 0.004
-    }
+    let gloss = NSBezierPath(ovalIn: NSRect(x: body.minX - body.width * 0.25, y: body.midY,
+                                            width: body.width * 1.5, height: body.height * 0.95))
+    NSGradient(colors: [color(1, 1, 1, 0.22), color(1, 1, 1, 0)])!.draw(in: gloss, angle: -90)
     ctx.restoreGState()
 
-    // Floor below the horizon with a perspective grid
-    NSGradient(colors: [color(0.12, 0.02, 0.22), color(0.03, 0.0, 0.08)])!
-        .draw(in: NSRect(x: body.minX, y: body.minY, width: body.width, height: horizon - body.minY), angle: -90)
-    let gridColor = color(1.00, 0.18, 0.59, 0.9)
-    ctx.saveGState()
-    ctx.setShadow(offset: .zero, blur: s * 0.012, color: gridColor.cgColor)
-    gridColor.setStroke()
-    let vanishing = CGPoint(x: body.midX, y: horizon + body.height * 0.5)
-    for i in 0...12 {
-        let x = body.minX - body.width * 0.6 + body.width * 2.2 * CGFloat(i) / 12
-        let t = (horizon - body.minY) / (vanishing.y - body.minY)
-        let line = NSBezierPath()
-        line.move(to: CGPoint(x: x, y: body.minY))
-        line.line(to: CGPoint(x: x + (vanishing.x - x) * t, y: horizon))
-        line.lineWidth = max(0.5, s * 0.004)
-        line.stroke()
-    }
-    var gy = body.minY
-    var step = (horizon - body.minY) * 0.34
-    while gy < horizon && step > s * 0.004 { // the gaps shrink toward the horizon and never reach it
-        let line = NSBezierPath()
-        line.move(to: CGPoint(x: body.minX, y: gy))
-        line.line(to: CGPoint(x: body.maxX, y: gy))
-        line.lineWidth = max(0.5, s * 0.004)
-        line.stroke()
-        gy += step
-        step *= 0.6
-    }
-    // Horizon line
-    color(1.0, 0.6, 0.85).setStroke()
-    let horizonLine = NSBezierPath()
-    horizonLine.move(to: CGPoint(x: body.minX, y: horizon))
-    horizonLine.line(to: CGPoint(x: body.maxX, y: horizon))
-    horizonLine.lineWidth = max(1, s * 0.006)
-    horizonLine.stroke()
-    ctx.restoreGState()
+    // Thin light border
+    color(1, 1, 1, 0.28).setStroke()
+    let border = NSBezierPath(roundedRect: body.insetBy(dx: s * 0.003, dy: s * 0.003), xRadius: radius, yRadius: radius)
+    border.lineWidth = max(1, s * 0.006)
+    border.stroke()
 
-    // Three neon faders in front: thin tubes with glowing knobs (cyan, pink, yellow)
-    let trackHeight = s * 0.50
-    let bottom = (s - trackHeight) / 2 - s * 0.01
-    let knobs: [(CGFloat, NSColor)] = [(0.70, color(0.00, 0.94, 1.00)), (0.38, color(1.00, 0.18, 0.59)), (0.56, color(1.00, 0.83, 0.10))]
-    for (index, (position, neon)) in knobs.enumerated() {
+    // Three mixer faders: white tracks with knobs at different heights.
+    let trackHeight = s * 0.46
+    let trackWidth = s * 0.035
+    let knobWidth = s * 0.13
+    let knobHeight = s * 0.075
+    let bottom = (s - trackHeight) / 2
+    let knobPositions: [CGFloat] = [0.70, 0.35, 0.55]
+    for (index, position) in knobPositions.enumerated() {
         let x = s * (0.32 + CGFloat(index) * 0.18)
-        ctx.saveGState()
-        ctx.setShadow(offset: .zero, blur: s * 0.02, color: neon.cgColor)
-        let tube = NSBezierPath()
-        tube.move(to: CGPoint(x: x, y: bottom))
-        tube.line(to: CGPoint(x: x, y: bottom + trackHeight))
-        tube.lineWidth = max(1, s * 0.012)
-        tube.lineCapStyle = .round
-        neon.withAlphaComponent(0.85).setStroke()
-        tube.stroke()
+        let track = NSRect(x: x - trackWidth / 2, y: bottom, width: trackWidth, height: trackHeight)
+        color(1, 1, 1, 0.45).setFill()
+        NSBezierPath(roundedRect: track, xRadius: trackWidth / 2, yRadius: trackWidth / 2).fill()
 
-        let knobSize = s * 0.10
-        let knobY = bottom + trackHeight * position
-        let knob = NSBezierPath(ovalIn: NSRect(x: x - knobSize / 2, y: knobY - knobSize / 2, width: knobSize, height: knobSize))
-        ctx.setShadow(offset: .zero, blur: s * 0.04, color: neon.cgColor)
+        let knobY = bottom + trackHeight * position - knobHeight / 2
+        let knob = NSRect(x: x - knobWidth / 2, y: knobY, width: knobWidth, height: knobHeight)
+        ctx.saveGState()
+        ctx.setShadow(offset: CGSize(width: 0, height: -s * 0.008), blur: s * 0.02, color: color(0.02, 0.1, 0.35, 0.4).cgColor)
         NSColor.white.setFill()
-        knob.fill()
-        neon.setStroke()
-        knob.lineWidth = max(1, s * 0.016)
-        knob.stroke()
+        NSBezierPath(roundedRect: knob, xRadius: knobHeight * 0.3, yRadius: knobHeight * 0.3).fill()
         ctx.restoreGState()
     }
-
-    ctx.restoreGState() // body clip
-
-    // Neon rim
-    ctx.saveGState()
-    ctx.setShadow(offset: .zero, blur: s * 0.02, color: color(0.0, 0.94, 1.0, 0.8).cgColor)
-    let rim = NSBezierPath(roundedRect: body.insetBy(dx: s * 0.008, dy: s * 0.008), xRadius: radius * 0.95, yRadius: radius * 0.95)
-    rim.lineWidth = max(1, s * 0.008)
-    color(0.0, 0.94, 1.0, 0.75).setStroke()
-    rim.stroke()
-    ctx.restoreGState()
 
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!

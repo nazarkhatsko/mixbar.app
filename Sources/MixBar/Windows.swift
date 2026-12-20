@@ -32,13 +32,8 @@ final class StandardWindowController: NSObject, NSWindowDelegate {
     }
 
     private func makeWindow() -> NSWindow {
-        // The content draws its own chassis under a transparent title bar.
-        let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable, .fullSizeContentView],
-                              backing: .buffered, defer: false)
+        let window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable], backing: .buffered, defer: false)
         window.title = title
-        window.titleVisibility = .hidden
-        window.titlebarAppearsTransparent = true
-        window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
         window.contentViewController = NSHostingController(rootView: content())
         window.delegate = self

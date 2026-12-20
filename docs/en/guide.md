@@ -6,10 +6,10 @@
 
 Click the sliders icon in the menu bar. You see every app that is playing sound, or has played since MixBar started:
 
-- **Slider:** 0% is silent, 100% is unchanged, up to 150% boosts a quiet app. The percentage turns amber above 100%. The knob snaps to 100% as it passes.
+- **Slider:** 0% is silent, 100% is unchanged, up to 150% boosts a quiet app. The percentage turns amber above 100%.
 - **Meter:** how loud the app is right now. It shows once MixBar controls the app's sound.
-- **Device** (the chip under the app's name): where this app plays. Click it to pick a device of its own, for example Spotify on a Bluetooth speaker and Safari on the MacBook speakers. A plain tag means *System Output*: the app follows whatever macOS plays through. Cyan means a device picked for this app; amber, that the device is disconnected. If the device disconnects, the app moves to the system output and goes back once the device returns.
-- **Neon speaker button:** mute or unmute the app. The slider keeps its position.
+- **Device** (the chip under the app's name): where this app plays. Click it to pick a device of its own, for example Spotify on a Bluetooth speaker and Safari on the MacBook speakers. Grey means *System Output*: the app follows whatever macOS plays through. Blue means a device picked for this app. If the device disconnects, the app moves to the system output and goes back once the device returns.
+- **Speaker button:** mute or unmute the app. The slider keeps its position.
 
 Right-click the icon for *About*, *Settings* and *Quit*.
 
@@ -17,7 +17,7 @@ Right-click the icon for *About*, *Settings* and *Quit*.
 
 Open *Settings…* from the mixer's footer or the right-click menu (⌘,):
 
-- **Appearance:** MixBar has a synthwave look in two variants, *Light* (a pastel sunset) and *Dark* (a neon night drive). *Auto* follows your Mac.
+- **Appearance:** *Auto* follows your Mac, or pick *Light* or *Dark* for MixBar alone.
 - **App language:** English or Ukrainian. *Automatic* uses your Mac's language. A new language takes effect after *Restart Now*.
 
 ## How it works
