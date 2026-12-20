@@ -17,6 +17,13 @@ public struct Channel: Identifiable {
     public var level: Float = 0
 }
 
+/// A device and the audible apps playing on it, for the mixer header.
+public struct Route: Identifiable {
+    public let device: OutputDevice
+    public let apps: [Channel]
+    public var id: String { device.uid }
+}
+
 /// State and logic of the mixer: which apps play sound, and taking over the ones the user
 /// turned up or down or sent to a device of their own.
 @MainActor
@@ -91,6 +98,28 @@ public final class MixerModel {
     public func isOutputMissing(for channel: Channel) -> Bool {
         guard let choice = settings(of: channel).output else { return false }
         return !outputs.contains { $0.uid == choice.uid }
+    }
+
+    // MARK: Summary
+
+    /// Apps that play and aren't muted.
+    public var audibleChannels: [Channel] {
+        channels.filter { $0.isPlaying && !settings(of: $0).muted }
+    }
+
+    /// Where the audible apps play, system output first.
+    public var routes: [Route] {
+        let devices = Dictionary(outputs.map { ($0.uid, $0) }, uniquingKeysWith: { a, _ in a })
+        return Routing.group(audibleChannels, device: { self.currentOutput(of: $0)?.uid }, systemOutput: output?.uid)
+            .compactMap { route in
+                guard let device = devices[route.device] ?? (route.device == output?.uid ? output : nil) else { return nil }
+                return Route(device: device, apps: route.apps)
+            }
+    }
+
+    public var mutedCount: Int { channels.filter { settings(of: $0).muted }.count }
+    public var boostedCount: Int {
+        channels.filter { let s = settings(of: $0); return !s.muted && s.volume > Volume.unity + 0.001 }.count
     }
 
     // MARK: Taps

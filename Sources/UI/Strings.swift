@@ -43,8 +43,17 @@ public enum L10n {
         public static var mute: String { String(localized: "mixer.mute", defaultValue: "Mute") }
         public static var unmute: String { String(localized: "mixer.unmute", defaultValue: "Unmute") }
         public static var boosted: String { String(localized: "mixer.boosted", defaultValue: "Boosted above 100%") }
-        public static func playing(_ count: Int) -> String {
-            String(localized: "mixer.playing", defaultValue: "Playing: \(count)")
+        public static func route(device: String, apps: String) -> String {
+            String(localized: "mixer.route", defaultValue: "Playing on \(device): \(apps)")
+        }
+        public static func moreRoutes(_ devices: String) -> String {
+            String(localized: "mixer.route.more", defaultValue: "Also playing on: \(devices)")
+        }
+        public static func mutedCount(_ count: Int) -> String {
+            String(localized: "mixer.mutedCount", defaultValue: "Muted: \(count)")
+        }
+        public static func boostedCount(_ count: Int) -> String {
+            String(localized: "mixer.boostedCount", defaultValue: "Boosted above 100%: \(count)")
         }
         public static var outputHelp: String { String(localized: "mixer.output.help", defaultValue: "Output device for this app") }
         public static func followSystem(_ device: String) -> String {

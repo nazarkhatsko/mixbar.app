@@ -15,7 +15,10 @@
 "mixer.mute" = "Вимкнути звук";
 "mixer.unmute" = "Увімкнути звук";
 "mixer.boosted" = "Підсилено понад 100%";
-"mixer.playing" = "Грає: %lld";
+"mixer.route" = "Грає на %@: %@";
+"mixer.route.more" = "Також грає на: %@";
+"mixer.mutedCount" = "Без звуку: %lld";
+"mixer.boostedCount" = "Підсилено понад 100%%: %lld";
 "mixer.output.help" = "Пристрій виводу для цього застосунку";
 "mixer.output.followSystem" = "Системний вивід (%@)";
 "mixer.output.disconnected" = "%@ — не підключено";

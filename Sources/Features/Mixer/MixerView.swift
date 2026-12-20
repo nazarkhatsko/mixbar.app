@@ -15,7 +15,7 @@ public struct MixerView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            header
+            MixerHeader(model: model)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
             Divider()
@@ -41,24 +41,6 @@ public struct MixerView: View {
                 .padding(.vertical, 8)
         }
         .frame(width: Self.width)
-    }
-
-    private var header: some View {
-        HStack(spacing: 10) {
-            IconTile(symbol: "slider.vertical.3")
-            Text("MixBar")
-                .font(.system(size: 13, weight: .semibold))
-            Spacer()
-            // Muted apps still "play", but nothing is heard from them.
-            let audible = model.channels.filter { $0.isPlaying && !model.settings(of: $0).muted }
-            AudioBars(level: audible.map(\.level).max() ?? 0, isPlaying: !audible.isEmpty)
-            let playing = model.channels.filter(\.isPlaying).count
-            if playing > 0 {
-                Text(L10n.Mixer.playing(playing))
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
-            }
-        }
     }
 
     private var empty: some View {

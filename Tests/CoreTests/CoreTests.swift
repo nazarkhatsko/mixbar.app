@@ -222,3 +222,30 @@ private func scratchDefaults() -> UserDefaults {
         #expect(Languages.nativeName("en") == "English")
     }
 }
+
+// MARK: - Routing
+
+@Suite struct RoutingTests {
+    @Test func systemOutputFirstThenTheBusiestDevice() {
+        let apps = [("Safari", "speaker"), ("Spotify", "airpods"), ("Music", "airpods"), ("Zoom", "mac"), ("Mail", nil)]
+        let routes = Routing.group(apps, device: { $0.1 }, systemOutput: "mac")
+        #expect(routes.map(\.device) == ["mac", "airpods", "speaker"])
+        #expect(routes[1].apps.map(\.0) == ["Spotify", "Music"])
+    }
+
+    @Test func equalDevicesKeepTheirOrder() {
+        let routes = Routing.group([("A", "x"), ("B", "y")], device: { $0.1 }, systemOutput: nil)
+        #expect(routes.map(\.device) == ["x", "y"])
+    }
+
+    @Test func recognizesDeviceKinds() {
+        #expect(DeviceKind.of(transport: .builtIn, name: "MacBook Pro Speakers") == .laptop)
+        #expect(DeviceKind.of(transport: .builtIn, name: "External Headphones") == .headphones)
+        #expect(DeviceKind.of(transport: .builtIn, name: "Mac mini Speakers") == .computer)
+        #expect(DeviceKind.of(transport: .bluetooth, name: "Nazar's AirPods Pro") == .airPods)
+        #expect(DeviceKind.of(transport: .bluetooth, name: "WH-1000XM5 Headphones") == .headphones)
+        #expect(DeviceKind.of(transport: .bluetooth, name: "JBL Flip 6") == .speaker)
+        #expect(DeviceKind.of(transport: .display, name: "LG UltraFine") == .display)
+        #expect(DeviceKind.of(transport: .airPlay, name: "Living Room") == .airPlay)
+    }
+}

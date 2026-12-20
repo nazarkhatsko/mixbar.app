@@ -1,4 +1,5 @@
 import CoreAudio
+import Core
 
 /// An audio output: speakers, headphones, a Bluetooth speaker, a monitor over HDMI…
 public struct OutputDevice: Equatable, Identifiable, Sendable {
@@ -8,6 +9,8 @@ public struct OutputDevice: Equatable, Identifiable, Sendable {
     public let name: String
     /// Input streams of the same device (a headset's microphone).
     public let inputStreamCount: Int
+    /// Laptop speakers, headphones, a display… for its icon.
+    public var kind: DeviceKind = .other
 }
 
 public enum AudioDevices {
@@ -36,6 +39,19 @@ public enum AudioDevices {
         guard let uid = try? CA.readString(id, kAudioDevicePropertyDeviceUID) else { return nil }
         let name = (try? CA.readString(id, kAudioObjectPropertyName)) ?? uid
         let inputs = (try? CA.readObjectIDs(id, kAudioDevicePropertyStreams, scope: kAudioObjectPropertyScopeInput).count) ?? 0
-        return OutputDevice(id: id, uid: uid, name: name, inputStreamCount: inputs)
+        let transport = (try? CA.read(id, kAudioDevicePropertyTransportType, initial: UInt32(0))) ?? 0
+        return OutputDevice(id: id, uid: uid, name: name, inputStreamCount: inputs,
+                            kind: DeviceKind.of(transport: Self.transport(transport), name: name))
+    }
+
+    private static func transport(_ type: UInt32) -> DeviceKind.Transport {
+        switch type {
+        case kAudioDeviceTransportTypeBuiltIn: .builtIn
+        case kAudioDeviceTransportTypeBluetooth, kAudioDeviceTransportTypeBluetoothLE: .bluetooth
+        case kAudioDeviceTransportTypeUSB: .usb
+        case kAudioDeviceTransportTypeHDMI, kAudioDeviceTransportTypeDisplayPort: .display
+        case kAudioDeviceTransportTypeAirPlay: .airPlay
+        default: .other
+        }
     }
 }

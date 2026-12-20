@@ -16,7 +16,10 @@
 "mixer.mute" = "Mute";
 "mixer.unmute" = "Unmute";
 "mixer.boosted" = "Boosted above 100%";
-"mixer.playing" = "Playing: %lld";
+"mixer.route" = "Playing on %@: %@";
+"mixer.route.more" = "Also playing on: %@";
+"mixer.mutedCount" = "Muted: %lld";
+"mixer.boostedCount" = "Boosted above 100%%: %lld";
 "mixer.output.help" = "Output device for this app";
 "mixer.output.followSystem" = "System Output (%@)";
 "mixer.output.disconnected" = "%@ — not connected";
