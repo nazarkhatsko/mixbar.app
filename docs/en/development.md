@@ -4,7 +4,7 @@
 
 ## Build from source
 
-You need Xcode (for Swift Testing and the macOS 14.2 SDK).
+You need Xcode 16 or later for Swift Testing; MixBar runs on macOS 14.2 and later. Build with Xcode 26, as CI and releases do, to get the Liquid Glass tab switch on macOS 26; older Xcode draws a plain capsule instead.
 
 ```bash
 git clone https://github.com/nazarkhatsko/mixbar.app.git

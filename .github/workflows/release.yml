@@ -23,7 +23,7 @@ concurrency:
 jobs:
   release:
     name: Build & publish macOS bundles
-    runs-on: macos-15
+    runs-on: macos-26 # Xcode 26: the macOS 26 SDK draws the tab switch in Liquid Glass
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:

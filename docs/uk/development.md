@@ -4,7 +4,7 @@
 
 ## Збирання з вихідного коду
 
-Потрібен Xcode (для Swift Testing і SDK macOS 14.2).
+Потрібен Xcode 16 або новіший для Swift Testing; MixBar працює на macOS 14.2 і новіших. Збирайте в Xcode 26, як CI і релізи, щоб на macOS 26 перемикач вкладок був у Liquid Glass; старіший Xcode малює звичайну капсулу.
 
 ```bash
 git clone https://github.com/nazarkhatsko/mixbar.app.git
