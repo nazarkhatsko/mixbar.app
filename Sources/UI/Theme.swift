@@ -40,6 +40,76 @@ public struct LevelMeter: View {
     }
 }
 
+/// A small equalizer for the mixer header: bars that dance while something plays.
+///
+/// `level` is the loudest measured app (0…1). Only apps MixBar has taken over are measured, so while
+/// something plays without a measurement the bars move with a calm motion of their own. At rest they
+/// settle into dots.
+public struct AudioBars: View {
+    var level: Float
+    var isPlaying: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    public init(level: Float, isPlaying: Bool) {
+        self.level = level
+        self.isPlaying = isPlaying
+    }
+
+    /// How high the bars reach: 0 at rest.
+    private var amplitude: Double {
+        guard isPlaying else { return 0 }
+        return level > 0.01 ? 0.35 + 0.65 * Double(min(level, 1)) : 0.45
+    }
+
+    public var body: some View {
+        TimelineView(.animation(paused: reduceMotion || !isPlaying)) { timeline in
+            Bars(time: reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate, amplitude: amplitude)
+        }
+        .frame(width: Bars.width, height: Bars.height)
+        .animation(.easeOut(duration: 0.35), value: amplitude)
+        .accessibilityHidden(true)
+    }
+
+    private struct Bars: View, Animatable {
+        static let count = 7
+        static let barWidth: CGFloat = 3
+        static let spacing: CGFloat = 2
+        static let height: CGFloat = 16
+        static let width = CGFloat(count) * barWidth + CGFloat(count - 1) * spacing
+
+        var time: Double
+        var amplitude: Double
+
+        var animatableData: Double {
+            get { amplitude }
+            set { amplitude = newValue }
+        }
+
+        var body: some View {
+            Canvas { context, size in
+                for index in 0..<Self.count {
+                    let height = max(Self.barWidth, size.height * barHeight(index))
+                    let rect = CGRect(
+                        x: CGFloat(index) * (Self.barWidth + Self.spacing), y: (size.height - height) / 2,
+                        width: Self.barWidth, height: height)
+                    context.fill(Capsule().path(in: rect), with: .linearGradient(
+                        Gradient(colors: [Palette.teal, Palette.blue]),
+                        startPoint: CGPoint(x: 0, y: size.height), endPoint: CGPoint(x: size.width, y: 0)))
+                }
+            }
+        }
+
+        /// 0…1 of the full height. Two waves at different speeds per bar so the motion never repeats visibly;
+        /// the middle bars reach higher, like a voice or a beat.
+        private func barHeight(_ index: Int) -> Double {
+            let i = Double(index)
+            let wave = 0.5 + 0.3 * sin(time * (5.1 + i * 0.7) + i * 1.9) + 0.2 * sin(time * (8.3 - i * 0.5) + i * 0.6)
+            let center = 1 - abs(i - Double(Self.count - 1) / 2) / Double(Self.count) * 0.9
+            return amplitude * wave * center
+        }
+    }
+}
+
 /// A round icon button: mute, settings…
 public struct IconButtonStyle: ButtonStyle {
     var tint: Color?

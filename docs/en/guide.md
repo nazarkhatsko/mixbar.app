@@ -6,6 +6,7 @@
 
 Click the sliders icon in the menu bar. You see every app that is playing sound, or has played since MixBar started:
 
+- **Bars in the header:** move while anything is audible and settle into dots when all is quiet. They follow the loudest app MixBar controls; other apps aren't measured, so for them the bars just keep a calm rhythm.
 - **Slider:** 0% is silent, 100% is unchanged, up to 150% boosts a quiet app. The percentage turns amber above 100%.
 - **Meter:** how loud the app is right now. It shows once MixBar controls the app's sound.
 - **Device** (the chip under the app's name): where this app plays. Click it to pick a device of its own, for example Spotify on a Bluetooth speaker and Safari on the MacBook speakers. Grey means *System Output*: the app follows whatever macOS plays through. Blue means a device picked for this app. If the device disconnects, the app moves to the system output and goes back once the device returns.
