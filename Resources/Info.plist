@@ -36,7 +36,7 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
-	<string>MixBar — a volume knob for every app</string>
+	<string>A volume knob for every app</string>
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>MixBar routes each app's sound through its own volume slider.</string>
 </dict>

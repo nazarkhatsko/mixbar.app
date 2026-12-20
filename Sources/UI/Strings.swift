@@ -15,6 +15,16 @@ public enum L10n {
         public static var closeWindow: String { String(localized: "menu.closeWindow", defaultValue: "Close Window") }
     }
 
+    public enum About {
+        public static var madeBy: String {
+            String(localized: "about.madeBy", defaultValue: "Made over a cup of coffee by Nazar Khatsko ☕")
+        }
+        /// A link to the repository.
+        public static var openSource: String {
+            String(localized: "about.openSource", defaultValue: "An open-source project")
+        }
+    }
+
     public enum Settings {
         public static var title: String { String(localized: "settings.title", defaultValue: "Settings") }
         public static var sectionInterface: String { String(localized: "settings.section.interface", defaultValue: "Interface") }

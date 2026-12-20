@@ -46,7 +46,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate, AppCommands {
     @objc func showAbout() {
         statusItem?.closePopover()
         NSApp.activateForcibly()
-        NSApp.orderFrontStandardAboutPanel(nil)
+        // The tagline goes into the credits, right under the version, so the copyright slot at the bottom stays empty.
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: Self.credits, NSApplication.AboutPanelOptionKey(rawValue: "Copyright"): ""])
+    }
+
+    static let repository = URL(string: "https://github.com/nazarkhatsko/mixbar.app")!
+
+    /// Under the version in the About window: the tagline, who made it, and a link to the source.
+    private static var credits: NSAttributedString {
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        paragraph.paragraphSpacing = 6
+        let tagline: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: 11, weight: .medium),
+            .foregroundColor: NSColor.labelColor,
+            .paragraphStyle: paragraph,
+        ]
+        let base: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: 11),
+            .foregroundColor: NSColor.secondaryLabelColor,
+            .paragraphStyle: paragraph,
+        ]
+
+        let credits = NSMutableAttributedString()
+        // The localized NSHumanReadableCopyright from InfoPlist.strings.
+        if let line = Bundle.main.object(forInfoDictionaryKey: "NSHumanReadableCopyright") as? String {
+            credits.append(NSAttributedString(string: line + "\n", attributes: tagline))
+        }
+        credits.append(NSAttributedString(string: L10n.About.madeBy + "\n", attributes: base))
+        // The description itself is the link; hovering shows the address.
+        var link = base
+        link[.link] = repository
+        link[.toolTip] = repository.absoluteString
+        credits.append(NSAttributedString(string: L10n.About.openSource, attributes: link))
+        return credits
     }
 
     @objc func openSettings() {

@@ -1,6 +1,10 @@
 /* English — the defaults from Sources/UI/Strings.swift.
    Copy this file to <language>.lproj/Localizable.strings to start a new translation. */
 
+/* about */
+"about.madeBy" = "Made over a cup of coffee by Nazar Khatsko ☕";
+"about.openSource" = "An open-source project";
+
 /* menu */
 "menu.about" = "About MixBar";
 "menu.hide" = "Hide MixBar";

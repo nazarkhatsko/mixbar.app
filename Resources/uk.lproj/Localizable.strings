@@ -1,5 +1,9 @@
 /* Українська. Ключі — у Sources/UI/Strings.swift, англійський шаблон — en.lproj/Localizable.strings. */
 
+/* about */
+"about.madeBy" = "Зроблено за чашкою кави Назаром Хацком ☕";
+"about.openSource" = "Проєкт з відкритим вихідним кодом";
+
 /* menu */
 "menu.about" = "Про MixBar";
 "menu.hide" = "Сховати MixBar";
